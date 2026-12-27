@@ -4,7 +4,7 @@ import { brotliCompressSync, gzipSync } from "node:zlib";
 const out = new URL("../out/", import.meta.url).pathname;
 const kb = (n) => (n / 1024).toFixed(1);
 const budget = 140; // KB gzip. Next.js and React are about 133 of it; see README.
-for (const p of ["en", "ar", "en/services/web-platforms", "en/demonstrations", "en/start"]) {
+for (const p of ["en", "ar", "en/services/web-platforms", "en/work/store-concept", "en/contact"]) {
   const html = readFileSync(`${out}${p}.html`, "utf8");
   const files = new Set([...html.matchAll(/<script\b(?![^>]*noModule)[^>]*src="([^"]+)"/g)].map((m) => m[1]));
   let gz = 0, br = 0;

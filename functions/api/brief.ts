@@ -79,12 +79,12 @@ async function passesTurnstile(env: Env, token: unknown, ip: string): Promise<bo
 }
 
 async function deliver(env: Env, b: Brief): Promise<boolean> {
-  const text = [`Type: ${b.type}`, `Needs: ${b.needs.join(", ") || "none chosen"}`, `Timing: ${b.timing}`, `Name: ${b.name}`, `Email: ${b.email}`, `Company: ${b.company || "not given"}`, "", b.about].join("\n");
+  const text = [`Type: ${b.type}`, `Needs: ${b.needs.join(", ") || "none chosen"}`, `Timing: ${b.timing}`, `Name: ${b.name}`, `Email: ${b.email}`, `Phone: ${b.phone || "not given"}`, `Company: ${b.company || "not given"}`, "", b.about].join("\n");
   try {
     const res = await fetch("https://api.resend.com/emails", {
       method: "POST",
       headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, "Content-Type": "application/json" },
-      body: JSON.stringify({ from: env.BRIEF_FROM, to: [env.BRIEF_TO], reply_to: b.email, subject: `New brief: ${b.type}, ${b.name}`, text }),
+      body: JSON.stringify({ from: env.BRIEF_FROM, to: [env.BRIEF_TO], reply_to: b.email, subject: `New quote request: ${b.type}, ${b.name}`, text }),
     });
     return res.ok;
   } catch {

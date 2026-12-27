@@ -10,17 +10,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 /** Cloudflare Pages serves the nearest 404.html, so each language has its own. */
 export default async function Page({ params }: Props) {
-  const locale = (await params).locale as Locale;
-  const n = content[locale].notFound;
+  const locale = (await params).locale as Locale, t = content[locale], n = t.notFound;
   return (
     <Shell locale={locale} page={null}>
-      <section className="dark lost"><div className="wrap">
-        <div><h1>{n.title}</h1><p className="lead">{n.text}</p><a className="btn" href={href(locale, "home")}>{n.back}</a></div>
-        <svg viewBox="0 0 480 460" aria-hidden="true">
-          <g className="lost-layers">{[340, 230, 120].map((y, i) => <g key={y} className={i === 1 ? "gone" : i === 0 ? "base" : "lid"}>{i !== 1 && <path className="lost-edge" d={`M30 ${y}v16l210 90 210-90v-16`} />}<path d={`M240 ${y - 90}l210 90-210 90L30 ${y}z`} /></g>)}</g>
-          <path className="lost-axis" d="M240 40V120M240 210V340" />
-        </svg>
-      </div></section>
+      <section className="lost"><div className="wrap"><p className="lost-code" aria-hidden="true">404</p><div><h1>{n.title}</h1><p className="lead">{n.text}</p>
+        <div className="acts-row"><a className="btn" href={href(locale, "home")}>{n.back}</a>{(["services", "work", "contact"] as const).map((k) => <a key={k} className="btn ghost" href={href(locale, k)}>{t.common.links[k]}</a>)}</div></div></div></section>
     </Shell>
   );
 }

@@ -1,5 +1,5 @@
 /** The project brief: shared by the form in the browser and the function on the server. */
-export const typeKeys = ["web", "mobile", "integration", "design", "unsure"] as const;
+export const typeKeys = ["web", "mobile", "custom", "store", "integration", "design", "support", "unsure"] as const;
 export const needKeys = ["admin", "payments", "notifications", "bilingual", "reports", "existing"] as const;
 export const timingKeys = ["soon", "quarter", "later", "exploring"] as const;
 export type TypeKey = (typeof typeKeys)[number];
@@ -14,9 +14,10 @@ export interface Brief {
   timing: TimingKey | "";
   name: string;
   email: string;
+  phone: string;
   company: string;
 }
-export const limits = { about: 2000, name: 100, email: 254, company: 120 } as const;
+export const limits = { about: 2000, name: 100, email: 254, phone: 40, company: 120 } as const;
 
 const line = (v: unknown, max: number) => (typeof v === "string" ? v.replace(/[\u0000-\u001f\u007f]+/g, " ").trim().slice(0, max) : "");
 
@@ -31,6 +32,7 @@ export function readBrief(input: unknown): Brief {
     timing: pick(timingKeys, o.timing),
     name: line(o.name, limits.name),
     email: line(o.email, limits.email),
+    phone: line(o.phone, limits.phone),
     company: line(o.company, limits.company),
   };
 }

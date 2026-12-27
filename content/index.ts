@@ -6,4 +6,4 @@ import type { Content, Locale } from "./types";
 export const content: Record<Locale, Content> = { en, ar };
 export const locales = Object.keys(content) as Locale[];
 export const defaultLocale: Locale = "en";
-export type { Content, Locale, PageKey, ServiceKey } from "./types";
+export type { Content, Locale, StaticKey, ServiceKey } from "./types";

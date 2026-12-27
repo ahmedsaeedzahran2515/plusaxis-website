@@ -1,46 +1,50 @@
-import { ServiceArt } from "@/components/Art";
 import { Icon } from "@/components/Icon";
-import { Rail } from "@/components/Rail";
-import { Stack } from "@/components/Stack";
-import { stackFaces } from "@/components/StackFaces";
-import { TwoScreens } from "@/components/TwoScreens";
+import { FaqList, Posts, Screen, WorkCard, pick } from "@/components/Parts";
+import { Cta } from "@/components/Shell";
+import { company } from "@/content/company";
+import { articles } from "@/lib/articles";
 import { definePage } from "@/lib/page";
-import { href, serviceKeys } from "@/lib/site";
-import "@/styles/stack.css";
-import "@/styles/art.css";
+import { hasClientWork, projects } from "@/lib/projects";
+import { href, serviceHref, serviceKeys } from "@/lib/site";
 import "@/styles/home.css";
 
 const { generateMetadata, Page } = definePage("home", (t, locale) => {
-  const h = t.home, rtl = t.dir === "rtl", s = h.stack;
+  const h = t.home, lead = projects[0], phone = projects.findLast((p) => p !== lead && p.services.includes("mobile") && pick(p, locale, "phone"));
+  const heroScreen = lead && pick(lead, locale, "screen"), heroPhone = phone && pick(phone, locale, "phone");
   return (
     <>
-      <div className="wrap hero">
-        <div><h1>{h.h1}</h1><p className="lead dark">{h.lead}</p>
-          <div className="cta"><a className="btn" href={href(locale, "start")}>{t.common.start}<Icon name="arrow" flip /></a><a className="btn quiet" href="#services">{h.see}</a></div></div>
-        <Stack rtl={rtl} faces={stackFaces(s, rtl)} text={{ label: s.label, hint: s.hint, turnLeft: s.turnLeft, turnRight: s.turnRight, layers: s.layers }} />
-      </div>
-      <section id="services" className="section svc dark"><div className="wrap">
-        <div className="head"><h2>{h.servicesTitle}</h2><p className="lead">{h.servicesLead}</p></div>
-        <div className="bento">{serviceKeys.map((k) => (
-          <article key={k} className={`card ${k} ${k === "design" ? "light" : "tone"}`}>
-            <div className="card-text"><h3><a href={href(locale, k)}>{t.services[k].name}</a></h3><p>{t.services[k].card}</p></div>
-            <div className="card-art"><ServiceArt of={k} t={h.art} d={h.demo} /></div>
-          </article>))}</div>
+      <section className="hero"><div className="wrap">
+        <div className="hero-text"><h1>{h.h1}</h1><p className="lead">{h.lead}</p>
+          <div className="acts-row"><a className="btn" href={href(locale, "contact")}>{t.common.quote}</a><a className="btn ghost" href={href(locale, "work")}>{t.common.seeWork}</a></div></div>
+        <figure className="hero-art"><div className="stage">{heroScreen && <Screen shot={heroScreen} sizes="(max-width: 960px) 92vw, 760px" first />}{heroPhone && <Screen shot={heroPhone} sizes="210px" first />}</div>
+          {!hasClientWork && <figcaption>{h.heroNote}</figcaption>}</figure>
       </div></section>
-      <section className="section light"><div className="wrap">
-        <div className="head"><h2>{h.processTitle}</h2><p className="lead">{h.processLead}</p></div>
-        <Rail rtl={rtl} text={{ title: h.processTitle, get: h.get, need: h.need, decision: h.decision }} steps={t.process.stages.map(({ name, summary, get, need, decision }) => ({ name, summary, get, need, decision }))} />
-        <p className="after"><a className="link" href={href(locale, "process")}>{h.processMore}</a></p>
-      </div></section>
-      <section className="section tone"><div className="wrap">
-        <div className="head"><h2>{h.demoTitle}</h2><p className="lead">{h.demoLead}</p></div>
-        <TwoScreens t={h.demo} />
-        <p className="after"><a className="link" href={href(locale, "demos")}>{h.demoMore}</a></p>
-      </div></section>
-      <section className="section red go"><div className="wrap">
-        <div><h2>{h.startTitle}</h2><p className="lead">{h.startLead}</p></div>
-        <div><ul>{h.startPoints.map((p) => <li key={p}><Icon name="check" />{p}</li>)}</ul><a className="btn ink" href={href(locale, "start")}>{t.common.start}<Icon name="arrow" flip /></a></div>
-      </div></section>
+
+      <section className="section who"><div className="wrap split"><h2>{h.aboutTitle}</h2><div><p className="say">{h.aboutText}</p><a className="link" href={href(locale, "about")}>{h.aboutMore}</a></div></div></section>
+
+      <section className="section soft"><div className="wrap"><div className="head"><h2>{h.servicesTitle}</h2><p className="lead">{h.servicesLead}</p></div>
+        <ul className="serv">{serviceKeys.map((k) => { const s = t.services[k]; return (
+          <li key={k}><h3><a href={serviceHref(locale, k)}>{s.name}<Icon name="arrow" flip /></a></h3><p>{s.card}</p><ul className="tags">{s.tags.map((x) => <li key={x}>{x}</li>)}</ul></li>); })}</ul></div></section>
+
+      <section className="section"><div className="wrap"><div className="head"><h2>{h.workTitle}</h2><p className="lead">{hasClientWork ? h.workLead : h.workLeadConcepts}</p></div>
+        <div className="work-mix">{projects.slice(0, 4).map((p, i) => <WorkCard key={p.slug} project={p} locale={locale} wide={i % 4 === 0 || i % 4 === 3} />)}</div>
+        <a className="link more" href={href(locale, "work")}>{t.common.allWork}</a></div></section>
+
+      {company.industries.length > 0 && <section className="section soft"><div className="wrap"><div className="head"><h2>{h.industriesTitle}</h2><p className="lead">{h.industriesLead}</p></div>
+        <ul className="plain-3">{company.industries.map((x) => <li key={x.name.en}><h3>{x.name[locale]}</h3><p className="muted">{x.text[locale]}</p></li>)}</ul></div></section>}
+
+      <section className="section dark"><div className="wrap split why"><div className="stay"><h2>{h.whyTitle}</h2><p className="lead">{h.whyLead}</p></div>
+        <ul>{h.why.map((x) => <li key={x.name}><Icon name="check" /><div><h3>{x.name}</h3><p>{x.text}</p></div></li>)}</ul></div></section>
+
+      <section className="section"><div className="wrap"><div className="head"><h2>{h.processTitle}</h2><a className="link" href={`${href(locale, "about")}#process`}>{h.processMore}</a></div>
+        <ol className="line-4">{t.about.stages.map((s) => <li key={s.name}><h3>{s.name}</h3><p>{s.summary}</p></li>)}</ol></div></section>
+
+      <section className="section soft"><div className="wrap split"><div><h2>{h.techTitle}</h2><p className="lead after">{h.techLead}</p></div>
+        <dl className="tech">{h.tech.map((x) => <div key={x.area}><dt>{x.area}</dt><dd><strong className="ltr">{x.tools}</strong><span>{x.why}</span></dd></div>)}</dl></div></section>
+
+      <FaqList title={h.faqTitle} items={h.faq} />
+      <section className="section blog-row"><div className="wrap"><div className="head"><h2>{h.postsTitle}</h2><a className="link" href={href(locale, "blog")}>{t.common.allPosts}</a></div><Posts locale={locale} items={articles[locale].slice(0, 3)} /></div></section>
+      <Cta locale={locale} />
     </>
   );
 });

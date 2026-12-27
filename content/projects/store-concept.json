@@ -1,0 +1,109 @@
+{
+  "kind": "concept",
+  "order": 3,
+  "tint": "#dfe9e2",
+  "services": [
+    "web",
+    "store",
+    "design"
+  ],
+  "tech": [
+    "Next.js",
+    "TypeScript",
+    "PostgreSQL"
+  ],
+  "title": {
+    "en": "Furniture store with order management",
+    "ar": "متجر أثاث مع لوحة لإدارة الطلبات"
+  },
+  "industry": {
+    "en": "Retail",
+    "ar": "التجزئة"
+  },
+  "summary": {
+    "en": "An online furniture store that shows size and delivery time before payment, with one screen for the team to follow orders.",
+    "ar": "متجر أثاث يعرض المقاس وموعد التوصيل قبل الدفع، ومعه لوحة يتابع منها الفريق كل طلب."
+  },
+  "challenge": {
+    "en": [
+      "Furniture is hard to buy online. Customers want to know whether the piece fits, how it will arrive and what delivery costs before they enter their card details.",
+      "The team has its own problem. Orders arrive from several places, and it is not clear which one needs a decision now."
+    ],
+    "ar": [
+      "شراء الأثاث عبر الإنترنت قرار صعب. يريد العميل أن يعرف هل تناسب القطعة مساحته، ومتى تصل، وكم تكلفة التوصيل قبل أن يكتب بيانات بطاقته.",
+      "وللفريق مشكلة أخرى: تصل الطلبات من أكثر من مكان، ولا يتضح أيها يحتاج إلى قرار الآن."
+    ]
+  },
+  "solution": {
+    "en": [
+      "We put size, material and delivery time next to the price on the product page. The checkout is one page that shows the full total before confirmation.",
+      "The admin screen opens on orders waiting for review. Colour is used only for the status that needs action."
+    ],
+    "ar": [
+      "وضعنا المقاس والخامة وموعد التوصيل بجوار السعر في صفحة المنتج. وإتمام الشراء صفحة واحدة تعرض الإجمالي كاملًا قبل التأكيد.",
+      "وتفتح لوحة الإدارة على الطلبات التي تنتظر المراجعة، ويظهر اللون المميز على الحالة التي تحتاج إلى إجراء فقط."
+    ]
+  },
+  "features": {
+    "en": [
+      "Filters by price and availability",
+      "Delivery time on every product",
+      "Card, wallet or cash on delivery",
+      "Orders grouped by status",
+      "Separate screens for sales and packing"
+    ],
+    "ar": [
+      "تصفية حسب السعر والتوفر",
+      "موعد التوصيل على كل منتج",
+      "بطاقة أو محفظة أو دفع عند الاستلام",
+      "تجميع الطلبات حسب الحالة",
+      "شاشات منفصلة للمبيعات والتجهيز"
+    ]
+  },
+  "images": [
+    {
+      "src": {
+        "en": "/work/store-concept/main-en.webp",
+        "ar": "/work/store-concept/main-ar.webp"
+      },
+      "type": "screen",
+      "alt": {
+        "en": "Store home page with a sofa offer and four products",
+        "ar": "الصفحة الرئيسية للمتجر وفيها عرض للكنب وأربعة منتجات"
+      }
+    },
+    {
+      "src": {
+        "en": "/work/store-concept/admin-en.webp",
+        "ar": "/work/store-concept/admin-ar.webp"
+      },
+      "type": "screen",
+      "alt": {
+        "en": "Orders screen with status counts and an order table",
+        "ar": "لوحة الطلبات وفيها أعداد الحالات وجدول الطلبات"
+      }
+    },
+    {
+      "src": {
+        "en": "/work/store-concept/mobile-1-en.webp",
+        "ar": "/work/store-concept/mobile-1-ar.webp"
+      },
+      "type": "phone",
+      "alt": {
+        "en": "Product page for a chair on a phone",
+        "ar": "صفحة منتج كرسي على الهاتف"
+      }
+    },
+    {
+      "src": {
+        "en": "/work/store-concept/mobile-2-en.webp",
+        "ar": "/work/store-concept/mobile-2-ar.webp"
+      },
+      "type": "phone",
+      "alt": {
+        "en": "Checkout on a phone with payment options",
+        "ar": "إتمام الشراء على الهاتف مع طرق الدفع"
+      }
+    }
+  ]
+}

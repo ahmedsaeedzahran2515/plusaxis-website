@@ -1,0 +1,59 @@
+import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { join } from "node:path";
+import sharp from "sharp";
+import { company } from "../content/company.ts";
+import { allServices, type Locale, type ServiceKey } from "../content/types.ts";
+
+type Text = Record<Locale, string>;
+type List = Record<Locale, string[]>;
+interface Picture { src: string | Text; type: "screen" | "phone"; alt: Text }
+/** One file in content/projects. The file name is the page address. See "Add a project" in the README. */
+interface ProjectFile {
+  kind: "client" | "concept";
+  /** Client projects only: true once the client has agreed to appear. The build stops without it. */
+  allowed?: boolean;
+  client?: string; url?: string; result?: Text;
+  order: number; tint: string; services: ServiceKey[]; tech: string[];
+  title: Text; industry: Text; summary: Text; challenge: List; solution: List; features: List;
+  images: Picture[];
+}
+export interface Shot { src: string; small: string | null; width: number; height: number; type: "screen" | "phone"; alt: string }
+export interface Project extends Omit<ProjectFile, "images"> { slug: string; images: Record<Locale, Shot[]> }
+
+const folder = join(process.cwd(), "content/projects"), pub = join(process.cwd(), "public"), langs: Locale[] = ["en", "ar"];
+
+async function shot(slug: string, p: Picture, l: Locale): Promise<Shot> {
+  const src = typeof p.src === "string" ? p.src : p.src[l], file = join(pub, src);
+  if (!existsSync(file)) throw new Error(`content/projects/${slug}.json: picture not found, public${src}`);
+  if (!p.alt?.[l]) throw new Error(`content/projects/${slug}.json: "alt" is missing in ${l} for ${src}`);
+  const { width = 0, height = 0 } = await sharp(file).metadata();
+  const small = src.replace(/\.\w+$/, "-small.webp");
+  return { src, small: existsSync(join(pub, small)) ? small : null, width, height, type: p.type, alt: p.alt[l] };
+}
+async function load(slug: string): Promise<Project> {
+  const p = JSON.parse(readFileSync(join(folder, `${slug}.json`), "utf8")) as ProjectFile;
+  const stop = (why: string): never => { throw new Error(`content/projects/${slug}.json: ${why}`); };
+  if (p.kind !== "client" && p.kind !== "concept") stop('"kind" must be "client" or "concept"');
+  if (p.kind === "client" && p.allowed !== true) stop('a client project needs "allowed": true, after the client agrees');
+  if (p.kind === "concept" && (p.client || p.result)) stop("a concept cannot have a client or a result");
+  for (const k of ["title", "industry", "summary", "challenge", "solution", "features"] as const) for (const l of langs) if (!p[k]?.[l]?.length) stop(`"${k}" is missing in ${l}`);
+  if (!p.images?.length) stop('add at least one picture in "images"');
+  p.services.forEach((s) => { if (!allServices.includes(s)) stop(`unknown service "${s}"`); });
+  const [en, ar] = await Promise.all(langs.map((l) => Promise.all(p.images.map((i) => shot(slug, i, l)))));
+  return { ...p, slug, services: p.services.filter((s) => company.services.includes(s)), images: { en: en!, ar: ar! } };
+}
+/** Client work first, then the order each file asks for. */
+export const projects: Project[] = (await Promise.all(readdirSync(folder).filter((f) => f.endsWith(".json")).map((f) => load(f.slice(0, -5)))))
+  .sort((a, b) => Number(a.kind === "concept") - Number(b.kind === "concept") || a.order - b.order);
+export const hasClientWork = projects.some((p) => p.kind === "client");
+export const projectFor = (service: ServiceKey) => projects.filter((p) => p.services.includes(service));
+
+/** Which project and which screens stand for each service, so that no two services look alike. */
+const covers: Record<ServiceKey, [string, "screen" | "phone", number]> = { web: ["property", "screen", 1], mobile: ["delivery", "phone", 0], custom: ["clinic", "screen", 1], store: ["store", "screen", 0], integration: ["store", "screen", 1], design: ["clinic", "screen", 0], support: ["delivery", "screen", 1] };
+export function coverFor(service: ServiceKey, l: Locale): { project: Project; shots: Shot[] } | null {
+  const [name, type, n] = covers[service], related = projectFor(service), project = related.find((p) => p.slug.startsWith(name)) ?? related[0];
+  if (!project) return null;
+  const all = project.images[l], same = all.filter((s) => s.type === type);
+  const shots = type === "phone" && same.length ? same.slice(0, 2) : [same[n] ?? all[0]].filter((s) => s !== undefined);
+  return { project, shots };
+}
