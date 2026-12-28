@@ -1,0 +1,110 @@
+{
+  "kind": "concept",
+  "order": 2,
+  "tint": "#f6d9d5",
+  "services": [
+    "web",
+    "mobile",
+    "design",
+    "store"
+  ],
+  "tech": [
+    "Next.js",
+    "React Native",
+    "Node.js"
+  ],
+  "title": {
+    "en": "Restaurant ordering with a kitchen screen",
+    "ar": "طلبات مطعم مع شاشة للمطبخ"
+  },
+  "industry": {
+    "en": "Restaurants",
+    "ar": "المطاعم"
+  },
+  "summary": {
+    "en": "Guests order from the site or the app, and the kitchen sees every order on one screen with its waiting time.",
+    "ar": "يطلب الزبون من الموقع أو التطبيق، ويرى المطبخ كل طلب على شاشة واحدة مع مدة انتظاره."
+  },
+  "challenge": {
+    "en": [
+      "Orders reach a restaurant by phone, at the table and through messages. Paper tickets get lost, and nobody can see which one has waited longest.",
+      "The guest calls to ask whether the food has left, at the hour when the staff is busiest."
+    ],
+    "ar": [
+      "تصل الطلبات بالهاتف ومن الطاولات وعبر الرسائل. تضيع الأوراق، ولا يعرف أحد أي طلب انتظر أكثر.",
+      "ويتصل الزبون ليسأل هل خرج طلبه، في أكثر ساعات العمل ازدحامًا."
+    ]
+  },
+  "solution": {
+    "en": [
+      "The kitchen screen has four columns that follow the real work: new, cooking, ready, with courier. A late order turns red.",
+      "The same status reaches the guest’s phone, with the arrival time in large figures."
+    ],
+    "ar": [
+      "تنقسم شاشة المطبخ إلى أربعة أعمدة تتبع سير العمل الفعلي: جديد، وقيد الطهي، وجاهز، ومع المندوب. ويتحول الطلب المتأخر إلى الأحمر.",
+      "وتصل الحالة نفسها إلى هاتف الزبون، ومعها موعد الوصول بأرقام كبيرة."
+    ]
+  },
+  "features": {
+    "en": [
+      "Order now or schedule for later",
+      "Kitchen screen with waiting times",
+      "Warning when an order is late",
+      "Notes on each dish",
+      "Order status on the guest’s phone"
+    ],
+    "ar": [
+      "طلب فوري أو في موعد لاحق",
+      "شاشة مطبخ بمدة الانتظار",
+      "تنبيه عند تأخر الطلب",
+      "ملاحظات على كل طبق",
+      "حالة الطلب على هاتف الزبون"
+    ]
+  },
+  "images": [
+    {
+      "src": {
+        "en": "/work/restaurant-concept/main-en.webp",
+        "ar": "/work/restaurant-concept/main-ar.webp"
+      },
+      "type": "screen",
+      "alt": {
+        "en": "Restaurant home page with four dishes and an order button",
+        "ar": "صفحة المطعم وفيها أربعة أطباق وزر الطلب"
+      }
+    },
+    {
+      "src": {
+        "en": "/work/restaurant-concept/admin-en.webp",
+        "ar": "/work/restaurant-concept/admin-ar.webp"
+      },
+      "type": "screen",
+      "alt": {
+        "en": "Kitchen screen with orders in four columns",
+        "ar": "شاشة المطبخ والطلبات في أربعة أعمدة"
+      }
+    },
+    {
+      "src": {
+        "en": "/work/restaurant-concept/mobile-1-en.webp",
+        "ar": "/work/restaurant-concept/mobile-1-ar.webp"
+      },
+      "type": "phone",
+      "alt": {
+        "en": "Menu on a phone",
+        "ar": "قائمة الطعام على الهاتف"
+      }
+    },
+    {
+      "src": {
+        "en": "/work/restaurant-concept/mobile-2-en.webp",
+        "ar": "/work/restaurant-concept/mobile-2-ar.webp"
+      },
+      "type": "phone",
+      "alt": {
+        "en": "Order status and arrival time on a phone",
+        "ar": "حالة الطلب وموعد وصوله على الهاتف"
+      }
+    }
+  ]
+}

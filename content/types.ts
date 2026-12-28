@@ -57,6 +57,7 @@ export interface Content {
   };
   cta: { title: string; text: string };
   servicesPage: { h1: string; lead: string; chooseTitle: string; choose: { say: string; service: ServiceKey; why: string }[] };
+  stories: Stories;
   servicePage: { forWho: string; includes: string; receive: string; steps: string; tech: string; work: string; faq: string; other: string };
   services: Record<ServiceKey, Service>;
   workPage: { h1: string; lead: string; leadConcepts: string; filter: string; all: string; count: string };
@@ -76,3 +77,13 @@ export interface Content {
   notFound: { title: string; text: string; back: string; metaTitle: string };
 }
 export interface Legal { h1: string; lead: string; updated: string; sections: { title: string; text: string[] }[]; askWith: string; askWithout: string }
+/** Texts for the interactive and moving sections. */
+export interface Stories {
+  scroll: string;
+  build: { title: string; lead: string; live: string; notes: string[] };
+  problems: { title: string; lead: string; see: string; tabs: { say: string; title: string; text: string; points: [string, string, string]; project: string }[] };
+  flow: { title: string; lead: string; steps: { name: string; text: string }[] };
+  compare: { title: string; text: string; before: string; after: string; drag: string };
+  phones: { title: string; text: string };
+  pictures: Record<string, string>;
+}

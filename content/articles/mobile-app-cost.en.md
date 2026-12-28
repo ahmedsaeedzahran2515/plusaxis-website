@@ -3,6 +3,7 @@ title: What decides the cost of a mobile app?
 seo: Mobile app development cost: what decides it? | PlusAxis
 description: The factors that raise or lower the cost of a mobile app, the expenses that continue after launch and what to write for an accurate quote.
 date: 2026-12-27
+image: /renders/cost.webp
 service: mobile
 ---
 Ask three companies to price the same app and you may get three very different numbers. Usually each company has understood a different project. This article explains what really changes the cost, so you can compare quotes on the same basis.

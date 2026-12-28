@@ -1,45 +1,49 @@
 import { Icon } from "@/components/Icon";
-import { FaqList, Posts, Screen, WorkCard, pick } from "@/components/Parts";
+import { FaqList, Picture, Posts } from "@/components/Parts";
+import { Reel } from "@/components/Reel";
 import { Cta } from "@/components/Shell";
+import { Build, Flow, Names, Problems, Rail, Say } from "@/components/Stories";
 import { company } from "@/content/company";
 import { articles } from "@/lib/articles";
 import { definePage } from "@/lib/page";
-import { hasClientWork, projects } from "@/lib/projects";
+import { hasClientWork, pictureFor } from "@/lib/projects";
 import { href, serviceHref, serviceKeys } from "@/lib/site";
 import "@/styles/home.css";
+import "@/styles/stories.css";
 
 const { generateMetadata, Page } = definePage("home", (t, locale) => {
-  const h = t.home, lead = projects[0], phone = projects.findLast((p) => p !== lead && p.services.includes("mobile") && pick(p, locale, "phone"));
-  const heroScreen = lead && pick(lead, locale, "screen"), heroPhone = phone && pick(phone, locale, "phone");
+  const h = t.home, tools = h.tech.map((x) => x.tools.split(" · ")), reel = (kind: string, n: string) => `/reel/${kind}-${locale}/${n}.webp`;
   return (
     <>
-      <section className="hero"><div className="wrap">
-        <div className="hero-text"><h1>{h.h1}</h1><p className="lead">{h.lead}</p>
+      <section className="reel" data-p="pin"><div className="reel-pin">
+        <div className="wrap reel-text"><h1>{h.h1}</h1><p className="lead">{h.lead}</p>
           <div className="acts-row"><a className="btn" href={href(locale, "contact")}>{t.common.quote}</a><a className="btn ghost" href={href(locale, "work")}>{t.common.seeWork}</a></div></div>
-        <figure className="hero-art"><div className="stage">{heroScreen && <Screen shot={heroScreen} sizes="(max-width: 960px) 92vw, 760px" first />}{heroPhone && <Screen shot={heroPhone} sizes="210px" first />}</div>
-          {!hasClientWork && <figcaption>{h.heroNote}</figcaption>}</figure>
+        <Reel lang={locale}><picture>
+          <source media="(max-width: 760px) and (prefers-reduced-motion: reduce)" srcSet={reel("tall", "35")} width={810} height={990} /><source media="(max-width: 760px)" srcSet={reel("tall", "00")} width={810} height={990} />
+          <source media="(prefers-reduced-motion: reduce)" srcSet={reel("wide", "47")} />
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={reel("wide", "00")} width={1440} height={810} alt="" fetchPriority="high" /></picture></Reel>
+        <p className="reel-hint" aria-hidden="true">{t.stories.scroll}<Icon name="down" /></p><p className="reel-note">{h.heroNote}</p>
       </div></section>
 
-      <section className="section who"><div className="wrap split"><h2>{h.aboutTitle}</h2><div><p className="say">{h.aboutText}</p><a className="link" href={href(locale, "about")}>{h.aboutMore}</a></div></div></section>
+      <section className="section who"><div className="wrap"><h2>{h.aboutTitle}</h2><Say text={h.aboutText} /><a className="link" href={href(locale, "about")}>{h.aboutMore}</a></div></section>
 
-      <section className="section soft"><div className="wrap"><div className="head"><h2>{h.servicesTitle}</h2><p className="lead">{h.servicesLead}</p></div>
-        <ul className="serv">{serviceKeys.map((k) => { const s = t.services[k]; return (
-          <li key={k}><h3><a href={serviceHref(locale, k)}>{s.name}<Icon name="arrow" flip /></a></h3><p>{s.card}</p><ul className="tags">{s.tags.map((x) => <li key={x}>{x}</li>)}</ul></li>); })}</ul></div></section>
+      <section className="section soft"><div className="wrap"><div className="head" data-reveal><h2>{h.servicesTitle}</h2><p className="lead">{h.servicesLead}</p></div>
+        <ul className="bento">{serviceKeys.map((k) => { const s = t.services[k], p = pictureFor(k, locale, ""); return (
+          <li key={k} data-reveal><div><h3><a href={serviceHref(locale, k)}>{s.name}<Icon name="arrow" flip /></a></h3><p>{s.card}</p></div><Picture {...p} sizes="(max-width: 760px) 92vw, 700px" /></li>); })}</ul><p className="cap">{h.heroNote}</p></div></section>
 
-      <section className="section"><div className="wrap"><div className="head"><h2>{h.workTitle}</h2><p className="lead">{hasClientWork ? h.workLead : h.workLeadConcepts}</p></div>
-        <div className="work-mix">{projects.slice(0, 4).map((p, i) => <WorkCard key={p.slug} project={p} locale={locale} wide={i % 4 === 0 || i % 4 === 3} />)}</div>
-        <a className="link more" href={href(locale, "work")}>{t.common.allWork}</a></div></section>
+      <Rail locale={locale} title={h.workTitle} lead={hasClientWork ? h.workLead : h.workLeadConcepts} />
+      <Problems locale={locale} />
+      <Build locale={locale} />
+      <Flow locale={locale} />
 
       {company.industries.length > 0 && <section className="section soft"><div className="wrap"><div className="head"><h2>{h.industriesTitle}</h2><p className="lead">{h.industriesLead}</p></div>
         <ul className="plain-3">{company.industries.map((x) => <li key={x.name.en}><h3>{x.name[locale]}</h3><p className="muted">{x.text[locale]}</p></li>)}</ul></div></section>}
 
-      <section className="section dark"><div className="wrap split why"><div className="stay"><h2>{h.whyTitle}</h2><p className="lead">{h.whyLead}</p></div>
-        <ul>{h.why.map((x) => <li key={x.name}><Icon name="check" /><div><h3>{x.name}</h3><p>{x.text}</p></div></li>)}</ul></div></section>
+      <section className="section why"><div className="wrap"><div className="head" data-reveal><h2>{h.whyTitle}</h2><p className="lead">{h.whyLead}</p></div>
+        <ul>{h.why.map((x) => <li key={x.name} data-reveal><Icon name="check" /><h3>{x.name}</h3><p>{x.text}</p></li>)}</ul></div></section>
 
-      <section className="section"><div className="wrap"><div className="head"><h2>{h.processTitle}</h2><a className="link" href={`${href(locale, "about")}#process`}>{h.processMore}</a></div>
-        <ol className="line-4">{t.about.stages.map((s) => <li key={s.name}><h3>{s.name}</h3><p>{s.summary}</p></li>)}</ol></div></section>
-
-      <section className="section soft"><div className="wrap split"><div><h2>{h.techTitle}</h2><p className="lead after">{h.techLead}</p></div>
+      <section className="section soft techs"><Names lines={[[...tools[0]!, ...tools[1]!], [...tools[2]!, ...tools[3]!, "TypeScript"]]} /><div className="wrap split"><div data-reveal><h2>{h.techTitle}</h2><p className="lead after">{h.techLead}</p></div>
         <dl className="tech">{h.tech.map((x) => <div key={x.area}><dt>{x.area}</dt><dd><strong className="ltr">{x.tools}</strong><span>{x.why}</span></dd></div>)}</dl></div></section>
 
       <FaqList title={h.faqTitle} items={h.faq} />

@@ -3,6 +3,7 @@ title: 10 questions to ask a software company before you sign
 seo: How to choose a software company: 10 questions | PlusAxis
 description: Ten questions for comparing software companies before you sign: code ownership, scope, testing, delays and maintenance, plus warning signs.
 date: 2026-12-27
+image: /renders/questions.webp
 service: web
 ---
 You do not need a technical background to choose a good software company. You need questions with specific answers. Send the same ones to each company and compare the written replies.

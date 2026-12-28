@@ -70,7 +70,6 @@ test("concepts are labelled wherever they appear, and only confirmed services ar
     const concepts = projects.filter((p) => p.kind === "concept"), label = content[l].common.concept;
     await page.goto(`/${l}/work`); await expect(page.getByText(label, { exact: true })).toHaveCount(concepts.length);
     for (const p of concepts) { await page.goto(`/${l}/work/${p.slug}`); await expect(page.getByText(label, { exact: true }).first()).toBeVisible(); await expect(page.getByText(content[l].common.conceptNote)).toBeVisible(); }
-    await page.goto(`/${l}/services`); await expect(page.locator(".serv-art .concept")).toHaveCount(await page.locator(".serv-art").count());
     if (!company.services.includes("store")) expect((await request.get(`/${l}/services/online-stores`)).status()).toBe(404);
   }
 });

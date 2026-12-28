@@ -1,0 +1,109 @@
+{
+  "kind": "concept",
+  "order": 6,
+  "tint": "#dcd6fb",
+  "services": [
+    "web",
+    "mobile",
+    "design"
+  ],
+  "tech": [
+    "Next.js",
+    "React Native",
+    "PostgreSQL"
+  ],
+  "title": {
+    "en": "Learning platform with short lessons",
+    "ar": "منصة تعليم بدروس قصيرة"
+  },
+  "industry": {
+    "en": "Education",
+    "ar": "التعليم"
+  },
+  "summary": {
+    "en": "Learners continue from where they stopped, on the web or on the phone, and see their progress for the week.",
+    "ar": "يكمل المتعلم من حيث توقف، على الويب أو الهاتف، ويرى تقدمه خلال الأسبوع."
+  },
+  "challenge": {
+    "en": [
+      "Many learners start a course and stop after a few lessons. A long list of videos does not tell them what to do today.",
+      "The course owner sees registrations, but not the lesson where people leave."
+    ],
+    "ar": [
+      "يبدأ كثير من المتعلمين الدورة ثم يتوقفون بعد دروس قليلة. قائمة فيديوهات طويلة لا تخبرهم بما يفعلونه اليوم.",
+      "ويرى صاحب الدورة عدد المسجلين، لكنه لا يعرف عند أي درس يتوقفون."
+    ]
+  },
+  "solution": {
+    "en": [
+      "The home page has one main action: continue the lesson. Courses and dates come after it.",
+      "Each lesson ends with a short question, so progress means understanding and not only watching. Lessons stay short enough for a phone."
+    ],
+    "ar": [
+      "في الصفحة الرئيسية إجراء رئيسي واحد: أكمل الدرس. وتأتي الدورات والمواعيد بعده.",
+      "وينتهي كل درس بسؤال قصير، حتى يعبّر التقدم عن الفهم وليس المشاهدة فقط. والدروس قصيرة بما يناسب الهاتف."
+    ]
+  },
+  "features": {
+    "en": [
+      "Continue from the last lesson",
+      "Weekly goal and progress",
+      "A question after each lesson",
+      "Live sessions and deadlines",
+      "The same account on web and phone"
+    ],
+    "ar": [
+      "متابعة من آخر درس",
+      "هدف أسبوعي ونسبة تقدم",
+      "سؤال بعد كل درس",
+      "جلسات مباشرة ومواعيد تسليم",
+      "حساب واحد على الويب والهاتف"
+    ]
+  },
+  "images": [
+    {
+      "src": {
+        "en": "/work/learning-concept/main-en.webp",
+        "ar": "/work/learning-concept/main-ar.webp"
+      },
+      "type": "screen",
+      "alt": {
+        "en": "Learner’s home page with the current lesson and weekly goal",
+        "ar": "صفحة المتعلم وفيها الدرس الحالي وهدف الأسبوع"
+      }
+    },
+    {
+      "src": {
+        "en": "/work/learning-concept/admin-en.webp",
+        "ar": "/work/learning-concept/admin-ar.webp"
+      },
+      "type": "screen",
+      "alt": {
+        "en": "Lesson page with a video, a lesson list and a short question",
+        "ar": "صفحة درس فيها فيديو وقائمة الدروس وسؤال قصير"
+      }
+    },
+    {
+      "src": {
+        "en": "/work/learning-concept/mobile-1-en.webp",
+        "ar": "/work/learning-concept/mobile-1-ar.webp"
+      },
+      "type": "phone",
+      "alt": {
+        "en": "Today’s lesson on a phone",
+        "ar": "درس اليوم على الهاتف"
+      }
+    },
+    {
+      "src": {
+        "en": "/work/learning-concept/mobile-2-en.webp",
+        "ar": "/work/learning-concept/mobile-2-ar.webp"
+      },
+      "type": "phone",
+      "alt": {
+        "en": "A question answered correctly on a phone",
+        "ar": "سؤال أُجيب عنه إجابة صحيحة على الهاتف"
+      }
+    }
+  ]
+}

@@ -8,6 +8,8 @@ import { pageJsonLd } from "@/lib/seo";
 import { Icon } from "./Icon";
 import { LangLink } from "./LangLink";
 import { Logo } from "./Logo";
+import { Motion } from "./Motion";
+import { Picture } from "./Parts";
 
 const nav: StaticKey[] = ["services", "work", "about", "blog"];
 
@@ -16,13 +18,14 @@ export function Shell({ locale, page, children }: { locale: Locale; page: PageIn
   const other = locales.find((l) => l !== locale) as Locale;
   const section = page && (page.kind === "static" ? page.key : { service: "services", project: "work", article: "blog" }[page.kind]);
   const links = nav.map((k) => <a key={k} href={href(locale, k)} aria-current={section === k ? (page?.kind === "static" ? "page" : "true") : undefined}>{c.links[k]}</a>);
+  const over = section === "home";
   const onContact = section === "contact";
   return (
     <>
       {page && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(pageJsonLd(locale, page)).replace(/</g, "\\u003c") }} />}
       <a className="skip" href="#main">{c.skip}</a>
-      <header className="top"><div className="wrap">
-        <a className="logo" href={href(locale, "home")} aria-label={c.home}><Logo on="light" alt="" /></a>
+      <header className={over ? "top over" : "top"}><div className="wrap">
+        <a className="logo" href={href(locale, "home")} aria-label={c.home}><Logo on="light" alt="" />{over && <Logo alt="" />}</a>
         <nav className="nav" aria-label={c.mainNav}>{links}</nav>
         <div className="acts">
           <LangLink to={other} href={`/${other}${page?.path ?? ""}`} label={t.otherLangName} />
@@ -43,6 +46,7 @@ export function Shell({ locale, page, children }: { locale: Locale; page: PageIn
         </div>
         <div className="foot-end"><p>{c.note}</p><ul>{(["privacy", "terms"] as const).map((k) => <li key={k}><a href={href(locale, k)}>{c.links[k]}</a></li>)}</ul></div>
       </div></footer>
+      <Motion />
       {!onContact && <div className="dock"><a className="btn" href={href(locale, "contact")}>{c.quote}</a>{wa && <a className="btn ghost" href={wa.url}><Icon name="whatsapp" />{c.whatsapp}</a>}</div>}
     </>
   );
@@ -60,7 +64,7 @@ export function Crumbs({ locale, page }: { locale: Locale; page: PageInfo }) {
 export function Cta({ locale, title }: { locale: Locale; title?: string }) {
   const t = content[locale], ways = contacts(t.common);
   return (
-    <section className="cta red"><div className="wrap"><div><h2>{title ?? t.cta.title}</h2><p>{t.cta.text}</p></div>
-      <div className="cta-acts"><a className="btn ink" href={href(locale, "contact")}>{t.common.quote}<Icon name="arrow" flip /></a>{ways.map((w) => <a key={w.url} className="btn line" href={w.url}><Icon name={w.kind} /><bdi>{w.label}</bdi></a>)}</div></div></section>
+    <section className="cta red"><figure aria-hidden="true"><Picture src={`/renders/mobile-${locale}.webp`} alt="" sizes="(max-width: 960px) 92vw, 760px" /></figure><div className="wrap"><div data-reveal><h2>{title ?? t.cta.title}</h2><p>{t.cta.text}</p></div>
+      <div className="cta-acts"><a className="btn ink" href={href(locale, "contact")}>{t.common.quote}<Icon name="arrow" flip /></a>{ways.map((w) => <a key={w.url} className="btn line" href={w.url}><Icon name={w.kind} /><bdi>{w.label}</bdi></a>)}</div><p className="cap">{t.home.heroNote}</p></div></section>
   );
 }
