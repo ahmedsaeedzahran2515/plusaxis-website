@@ -128,3 +128,4 @@ img, svg { display: block; max-width: 100%; }
 @media (max-width: 520px) { .logo img { width: 9rem; } .acts-row .btn, .cta-acts .btn { flex: 1 1 auto; } }
 @media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
 @media print { .top, .foot, .skip, .dock { display: none; } }
+.has-trial { display: flex; align-items: center; gap: var(--s-2); margin-top: var(--s-3); font-weight: 600; } .has-trial svg { width: 1.75rem; height: 1.75rem; padding: 0.4rem; border-radius: var(--r-full); background: var(--red); color: var(--white); }

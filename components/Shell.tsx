@@ -12,7 +12,7 @@ import { Logo } from "./Logo";
 import { Motion } from "./Motion";
 import { Picture } from "./Parts";
 
-const nav: StaticKey[] = ["services", "work", "about", "blog"];
+const nav: StaticKey[] = ["services", "work", "plan", "about", "blog"];
 
 export function Shell({ locale, page, children }: { locale: Locale; page: PageInfo | null; children: ReactNode }) {
   const t = content[locale], c = t.common, ways = contacts(c), wa = ways.find((w) => w.kind === "whatsapp");
@@ -42,7 +42,7 @@ export function Shell({ locale, page, children }: { locale: Locale; page: PageIn
         <div className="foot-in">
           <div><div className="foot-logo"><Logo alt="" lazy /></div><p>{c.footerLine}</p></div>
           <nav aria-labelledby="f-services"><h2 id="f-services">{c.links.services}</h2><ul>{serviceKeys.map((k) => <li key={k}><a href={serviceHref(locale, k)}>{t.services[k].name}</a></li>)}</ul></nav>
-          <nav aria-labelledby="f-site"><h2 id="f-site">{company.name}</h2><ul>{(["work", "about", "blog"] as const).map((k) => <li key={k}><a href={href(locale, k)}>{c.links[k]}</a></li>)}</ul></nav>
+          <nav aria-labelledby="f-site"><h2 id="f-site">{company.name}</h2><ul>{(["work", "plan", "about", "blog"] as const).map((k) => <li key={k}><a href={href(locale, k)}>{c.links[k]}</a></li>)}</ul></nav>
           <div><h2>{c.contact}</h2><ul><li><a href={href(locale, "contact")}>{c.quote}</a></li>
             {ways.map((w) => <li key={w.url}><a href={w.url}><bdi>{w.label}</bdi></a></li>)}{company.location[locale] && <li className="foot-place">{company.location[locale]}</li>}{company.social.map((s) => <li key={s.url}><a href={s.url} rel="me">{s.label}</a></li>)}</ul></div>
         </div>

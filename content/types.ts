@@ -1,7 +1,7 @@
 export type Locale = "en" | "ar";
 export const allServices = ["web", "mobile", "custom", "store", "integration", "design", "support"] as const;
 export type ServiceKey = (typeof allServices)[number];
-export const staticPages = ["home", "services", "work", "blog", "about", "contact", "privacy", "terms"] as const;
+export const staticPages = ["home", "services", "work", "plan", "blog", "about", "contact", "privacy", "terms"] as const;
 export type StaticKey = (typeof staticPages)[number];
 export interface Meta { title: string; description: string }
 export interface Item { name: string; text: string }
@@ -62,6 +62,7 @@ export interface Content {
   services: Record<ServiceKey, Service>;
   workPage: { h1: string; lead: string; leadConcepts: string; filter: string; all: string; count: string };
   projectPage: { challenge: string; solution: string; features: string; tech: string; result: string; screens: string; client: string; industry: string; services: string; visit: string; next: string; like: string };
+  plan: Planner;
   blogPage: { h1: string; lead: string; published: string; minutes: string; more: string; related: string; relatedText: string; contents: string; feed: string };
   about: {
     h1: string; lead: string; whoTitle: string; who: string[];
@@ -90,5 +91,27 @@ export interface Stories {
   };
   compare: { title: string; text: string; before: string; after: string; drag: string };
   phones: { title: string; text: string };
+  trials: Trials;
   pictures: Record<string, string>;
+}
+
+export const planKinds = ["store", "clinic", "restaurant", "delivery", "property", "learning", "warehouse", "finance"] as const;
+export type PlanKind = (typeof planKinds)[number];
+export const planUsers = ["customer", "staff", "manager"] as const;
+export type PlanUser = (typeof planUsers)[number];
+type NeedName = keyof FormText["needsList"];
+/** Everything the planner can suggest. It lists scope only: no prices and no durations. */
+export interface Planner {
+  h1: string; lead: string; homeTitle: string; homeText: string; open: string;
+  kind: string; users: string; usersHint: string; place: string; needs: string; needsHint: string;
+  userNames: Record<PlanUser, string>; places: Record<"web" | "mobile" | "both", string>;
+  kinds: Record<PlanKind, { name: string; screens: Record<PlanUser, string[]>; later: string[]; prepare: string[] }>;
+  prepare: Record<NeedName | "mobile", string>;
+  doc: string; empty: string; first: string; later: string; ready: string; near: string; note: string; send: string; copy: string; copied: string; failed: string; intro: string;
+}
+/** Texts of the interactive examples on project pages. */
+export interface Trials {
+  title: string; tag: string; note: string;
+  booking: { lead: string; patient: string; desk: string; doctors: [string, string, string]; doctor: string; time: string; confirm: string; booked: string; reminder: string; change: string; free: string; taken: string; you: string; hour: string; state: string };
+  kitchen: { lead: string; guest: string; screen: string; dishes: [string, string, string]; pick: string; order: string; columns: [string, string, string, string]; next: [string, string, string, string]; status: [string, string, string, string, string]; again: string; yours: string; empty: string };
 }

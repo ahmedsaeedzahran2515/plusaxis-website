@@ -16,7 +16,7 @@ export type PageInfo = Meta & {
 
 export function staticPage(l: Locale, key: StaticKey): PageInfo {
   const t = content[l];
-  const h1 = { home: t.home.h1, services: t.servicesPage.h1, work: t.workPage.h1, blog: t.blogPage.h1, about: t.about.h1, contact: t.contactPage.h1, privacy: t.privacy.h1, terms: t.terms.h1 }[key];
+  const h1 = { home: t.home.h1, services: t.servicesPage.h1, work: t.workPage.h1, plan: t.plan.h1, blog: t.blogPage.h1, about: t.about.h1, contact: t.contactPage.h1, privacy: t.privacy.h1, terms: t.terms.h1 }[key];
   return { kind: "static", key, id: key, path: paths[key], name: t.common.links[key], h1, ...t.meta[key] };
 }
 export function servicePage(l: Locale, key: ServiceKey): PageInfo {

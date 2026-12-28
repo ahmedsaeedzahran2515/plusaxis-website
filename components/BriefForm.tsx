@@ -21,6 +21,11 @@ export function BriefForm({ t, lang, comma, services, whatsapp, mailbox, likes }
   useEffect(() => { // Start from the service or project the visitor came from.
     const q = new URLSearchParams(location.search), from = q.get("like") ?? "", like = Object.hasOwn(likes, from) ? likes[from] : undefined, type = like?.type ?? services.find((x) => x.key === q.get("type"))?.key;
     if (type) setB((x) => ({ ...x, type, about: like?.text ?? x.about }));
+    const plan = new URLSearchParams(location.hash.slice(1)), about = plan.get("about"); // written by the planner
+    if (!about) return;
+    const wanted = (plan.get("needs") ?? "").split(",");
+    setB((x) => ({ ...x, type: services.find((s) => s.key === plan.get("type"))?.key ?? x.type, needs: needKeys.filter((n) => wanted.includes(n)), about: about.slice(0, limits.about) }));
+    history.replaceState(null, "", location.pathname);
   }, [likes, services]);
   useEffect(() => { // Offer to send only when the server says it can deliver.
     fetch("/api/brief").then((r) => (r.ok ? r.json() : null)).then((s) => { if (s && s.ready === true) setServer({ ready: true, siteKey: typeof s.siteKey === "string" ? s.siteKey : null }); }).catch(() => undefined);

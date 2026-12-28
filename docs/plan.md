@@ -11,6 +11,7 @@ A business owner should understand within five seconds that PlusAxis is a softwa
 | One page per service | `/services/...` | For whom, what is included, what is delivered, steps, technology, related work, questions |
 | Work | `/work` | Projects, filtered by service |
 | One page per project | `/work/...` | Challenge, solution, screens, features, technology, and a result for real clients |
+| Plan your project | `/plan` | Suggests the scope of a first version and fills the quote form. Never shows a price or a duration |
 | Blog and articles | `/blog`, `/blog/...` | Answers to questions buyers ask before they start |
 | About | `/about` | Company, vision, mission, values, and the full process at `#process` |
 | Request a quote | `/contact` | Every contact method that exists, and the form |

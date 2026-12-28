@@ -2,7 +2,7 @@ import type { CSSProperties } from "react";
 import { content, type Locale } from "@/content";
 import type { Faq } from "@/content/types";
 import type { Article } from "@/lib/articles";
-import type { Project, Shot } from "@/lib/projects";
+import { hasTrial, type Project, type Shot } from "@/lib/projects";
 import { postHref, workHref } from "@/lib/site";
 import { Icon } from "./Icon";
 
@@ -36,7 +36,7 @@ export function WorkCard({ project, locale, level = 3 }: { project: Project; loc
   return (
     <article className="work" data-reveal><Cover project={project} locale={locale} sizes="(max-width: 760px) 92vw, 620px" />
       <div className="work-text"><p className="work-meta"><ConceptTag project={project} locale={locale} /><span>{project.industry[locale]}</span></p>
-        <H><a href={workHref(locale, project.slug)}>{project.title[locale]}</a></H><p>{project.summary[locale]}</p></div></article>
+        <H><a href={workHref(locale, project.slug)}>{project.title[locale]}</a></H><p>{project.summary[locale]}</p>{hasTrial(project) && <p className="has-trial"><Icon name="play" />{content[locale].stories.trials.tag}</p>}</div></article>
   );
 }
 export function FaqList({ title, items }: { title: string; items: Faq[] }) {

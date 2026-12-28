@@ -21,5 +21,10 @@ export const storiesEn: Stories = {
   },
   compare: { title: "From wireframe to final screen", text: "Move the divider to compare the first wireframe with the final design. We agree on the wireframe first, because changing it is faster and costs less.", before: "Wireframe", after: "Final design", drag: "Move to compare the wireframe with the final design" },
   phones: { title: "Screens from apps we designed", text: "Concept projects by PlusAxis. Each screen has one main action." },
+  trials: {
+    title: "Try the idea yourself", tag: "Interactive example inside", note: "An interactive example by PlusAxis. The data is illustrative and nothing is sent.",
+    booking: { lead: "Book from the patient’s phone and watch the reception schedule change.", patient: "Patient’s phone", desk: "Reception screen", doctors: ["Dr. Mona", "Dr. Karim", "Dr. Salma"], doctor: "Doctor", time: "Time", confirm: "Confirm booking", booked: "Booked", reminder: "You will get a reminder before the visit.", change: "Change the time", free: "Free", taken: "Booked", you: "Your visit", hour: "Time", state: "Choose a free time. Times already booked cannot be chosen." },
+    kitchen: { lead: "Choose a dish and send the order, then move it across the kitchen screen until it arrives.", guest: "Guest’s phone", screen: "Kitchen screen", dishes: ["Margherita", "Tomato pasta", "House burger"], pick: "Choose a dish", order: "Send order", columns: ["New", "Cooking", "Ready", "With courier"], next: ["Start cooking", "Mark ready", "Give to courier", "Delivered"], status: ["The kitchen has your order", "Your order is cooking", "Your order is ready", "The courier is on the way", "Delivered. Enjoy your meal"], again: "Order again", yours: "Your order", empty: "No orders" },
+  },
   pictures: { web: "A laptop showing a property portal, with clinic and store screens around it", mobile: "Four phones showing learning, delivery, finance and restaurant apps", integration: "Five systems connected to one red hub", design: "A wireframe, its colours and the final screen in three layers", about: "White and black layers under a red one" },
 };
