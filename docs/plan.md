@@ -6,7 +6,7 @@ A business owner should understand within five seconds that PlusAxis is a softwa
 ## Pages, in English and Arabic
 | Page | Path | Job |
 | --- | --- | --- |
-| Home | `/` | Headline, about, services, work, reasons, process, technology, questions, articles, contact |
+| Home | `/` | Opening scene, about, services, project gallery, common problems, notes to product, connected systems, reasons, technology, questions, articles, contact |
 | Services | `/services` | Compare the services and choose by the problem |
 | One page per service | `/services/...` | For whom, what is included, what is delivered, steps, technology, related work, questions |
 | Work | `/work` | Projects, filtered by service |
@@ -21,4 +21,5 @@ A business owner should understand within five seconds that PlusAxis is a softwa
 - A concept project carries the label "Concept project by PlusAxis" on its card and on its page.
 - Headings say what the section contains.
 - Logo files in `public/brand` are never edited. Red is for action and emphasis, black for selected sections, white for the rest.
+- Movement explains something or shows the work. It never changes the scroll speed, plays once, and disappears for visitors who prefer less motion.
 - A changed address gets a 301 in `public/_redirects`.

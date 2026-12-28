@@ -18,7 +18,11 @@ interface ProjectFile {
   images: Picture[];
 }
 export interface Shot { src: string; small: string | null; width: number; height: number; type: "screen" | "phone"; alt: string }
-export interface Project extends Omit<ProjectFile, "images"> { slug: string; images: Record<Locale, Shot[]> }
+export interface Project extends Omit<ProjectFile, "images"> {
+  slug: string; images: Record<Locale, Shot[]>;
+  /** Found by name in public/work/<slug>: cover-en.webp and wire-en.webp, or cover.webp for both languages. */
+  cover: Record<Locale, Shot | null>; wire: Record<Locale, Shot | null>;
+}
 
 const folder = join(process.cwd(), "content/projects"), pub = join(process.cwd(), "public"), langs: Locale[] = ["en", "ar"];
 
@@ -30,6 +34,10 @@ async function shot(slug: string, p: Picture, l: Locale): Promise<Shot> {
   const small = src.replace(/\.\w+$/, "-small.webp");
   return { src, small: existsSync(join(pub, small)) ? small : null, width, height, type: p.type, alt: p.alt[l] };
 }
+async function extra(slug: string, name: string, l: Locale, alt: string): Promise<Shot | null> {
+  const src = [`/work/${slug}/${name}-${l}.webp`, `/work/${slug}/${name}.webp`].find((f) => existsSync(join(pub, f)));
+  return src ? shot(slug, { src, type: "screen", alt: { en: alt, ar: alt } }, l) : null;
+}
 async function load(slug: string): Promise<Project> {
   const p = JSON.parse(readFileSync(join(folder, `${slug}.json`), "utf8")) as ProjectFile;
   const stop = (why: string): never => { throw new Error(`content/projects/${slug}.json: ${why}`); };
@@ -40,7 +48,9 @@ async function load(slug: string): Promise<Project> {
   if (!p.images?.length) stop('add at least one picture in "images"');
   p.services.forEach((s) => { if (!allServices.includes(s)) stop(`unknown service "${s}"`); });
   const [en, ar] = await Promise.all(langs.map((l) => Promise.all(p.images.map((i) => shot(slug, i, l)))));
-  return { ...p, slug, services: p.services.filter((s) => company.services.includes(s)), images: { en: en!, ar: ar! } };
+  const both = async (name: string) => { const [e, a] = await Promise.all(langs.map((l) => extra(slug, name, l, p.title[l]))); return { en: e ?? null, ar: a ?? null }; };
+  const [cover, wire] = await Promise.all([both("cover"), both("wire")]);
+  return { ...p, slug, cover, wire, services: p.services.filter((s) => company.services.includes(s)), images: { en: en!, ar: ar! } };
 }
 /** Client work first, then the order each file asks for. */
 export const projects: Project[] = (await Promise.all(readdirSync(folder).filter((f) => f.endsWith(".json")).map((f) => load(f.slice(0, -5)))))
@@ -48,12 +58,9 @@ export const projects: Project[] = (await Promise.all(readdirSync(folder).filter
 export const hasClientWork = projects.some((p) => p.kind === "client");
 export const projectFor = (service: ServiceKey) => projects.filter((p) => p.services.includes(service));
 
-/** Which project and which screens stand for each service, so that no two services look alike. */
-const covers: Record<ServiceKey, [string, "screen" | "phone", number]> = { web: ["property", "screen", 1], mobile: ["delivery", "phone", 0], custom: ["clinic", "screen", 1], store: ["store", "screen", 0], integration: ["store", "screen", 1], design: ["clinic", "screen", 0], support: ["delivery", "screen", 1] };
-export function coverFor(service: ServiceKey, l: Locale): { project: Project; shots: Shot[] } | null {
-  const [name, type, n] = covers[service], related = projectFor(service), project = related.find((p) => p.slug.startsWith(name)) ?? related[0];
-  if (!project) return null;
-  const all = project.images[l], same = all.filter((s) => s.type === type);
-  const shots = type === "phone" && same.length ? same.slice(0, 2) : [same[n] ?? all[0]].filter((s) => s !== undefined);
-  return { project, shots };
+/** The picture that stands for a service. Services without their own use a project cover. */
+const stand: Partial<Record<ServiceKey, string>> = { custom: "warehouse-concept", store: "store-concept", support: "delivery-concept" };
+export function pictureFor(service: ServiceKey, l: Locale, alt: string): { src: string; small: string; alt: string } {
+  const p = stand[service], base = p ? `/work/${p}/cover-${l}` : `/renders/${service}-${l}`;
+  return { src: `${base}.webp`, small: `${base}-small.webp`, alt };
 }

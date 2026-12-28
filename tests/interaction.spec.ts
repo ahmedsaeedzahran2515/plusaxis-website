@@ -34,3 +34,22 @@ test("touch targets are at least 44px on a phone", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   for (const path of ["/en", "/ar/contact", "/en/work", "/ar/services/mobile-apps"]) { await page.goto(path); const small = await page.locator("button, a.btn, a.link, .top a, .foot a, .chips label, .filter label, .dock a").evaluateAll((els) => els.filter((e) => { const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0 && (r.height < 43.5 || r.width < 40) && !e.closest(".skip, .menu"); }).map((e) => `${e.className} ${e.textContent?.slice(0, 20)} ${Math.round(e.getBoundingClientRect().height)}`)); expect(small, path).toEqual([]); }
 });
+test("problem tabs work with the keyboard and show one solution", async ({ page }) => {
+  await page.goto("/en"); const tabs = page.getByRole("tab"); await tabs.first().focus(); await page.keyboard.press("ArrowDown"); await expect(tabs.nth(1)).toBeFocused(); await expect(tabs.nth(1)).toHaveAttribute("aria-selected", "true");
+  await expect(page.getByRole("tabpanel").filter({ visible: true })).toHaveCount(1); await expect(page.getByRole("tabpanel").filter({ visible: true })).toContainText(content.en.stories.problems.tabs[1]!.title);
+});
+test("comparison divider moves with the keyboard", async ({ page }) => {
+  await page.goto("/ar/work/store-concept"); const range = page.getByRole("slider"); await range.focus(); await page.keyboard.press("End"); await expect(range).toHaveValue("100");
+});
+for (const l of locales) test(`${l}: gallery, sequence and stages follow the scroll`, async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 }); await page.goto(`/${l}`);
+  const at = (sel: string, p: number) => page.evaluate(([s, k]) => { const r = document.querySelector(s as string)!.getBoundingClientRect(); scrollTo({ top: scrollY + r.top + (r.height - innerHeight) * (k as number), behavior: "instant" }); }, [sel, p] as const);
+  await at(".reel", 0.9); await expect(page.locator(".reel canvas")).toHaveClass(/on/);
+  await at(".rail", 0); const first = page.locator(".slide").first(), last = page.locator(".slide.end"); await expect(first).toBeInViewport(); await expect(last).not.toBeInViewport();
+  await at(".rail", 1); await expect(last).toBeInViewport(); await expect(first).not.toBeInViewport();
+  await at(".build", 0.9); await expect(page.locator(".build")).toHaveAttribute("data-step", "3");
+  await expect.poll(() => page.locator(".wait").count()).toBeGreaterThan(0); await page.evaluate(() => scrollTo({ top: document.body.scrollHeight, behavior: "instant" })); await expect(page.locator(".cta .wait")).toHaveCount(0);
+});
+test("with reduced motion everything is visible and nothing is pinned", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" }); await page.goto("/ar"); await expect(page.locator("html")).not.toHaveClass(/moving/); await expect(page.locator(".b-live")).toBeVisible(); expect(await page.locator(".rail-pin").evaluate((e) => getComputedStyle(e).position)).toBe("static");
+});

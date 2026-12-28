@@ -1,0 +1,109 @@
+{
+  "kind": "concept",
+  "order": 4,
+  "tint": "#d5e4df",
+  "services": [
+    "web",
+    "integration",
+    "design"
+  ],
+  "tech": [
+    "Next.js",
+    "PostgreSQL",
+    "REST"
+  ],
+  "title": {
+    "en": "Invoices and cash flow in one place",
+    "ar": "فواتير وتدفق نقدي في مكان واحد"
+  },
+  "industry": {
+    "en": "Finance",
+    "ar": "المالية"
+  },
+  "summary": {
+    "en": "A finance dashboard that shows the bank balance, what is owed to the company and which invoice is overdue.",
+    "ar": "لوحة مالية تعرض رصيد البنك والمبالغ المستحقة للشركة والفاتورة المتأخرة."
+  },
+  "challenge": {
+    "en": [
+      "The owner wants one answer: how much money do we have, and how much is on its way? The answer sits in a bank account, a spreadsheet and an inbox.",
+      "Overdue invoices are often found late, because nobody is reminded of them."
+    ],
+    "ar": [
+      "يريد صاحب الشركة إجابة واحدة: كم لدينا من المال، وكم في الطريق إلينا؟ والإجابة موزعة بين حساب البنك وملف Excel والبريد.",
+      "وكثيرًا ما تُكتشف الفواتير المتأخرة بعد وقت طويل، لأن أحدًا لا يذكّر بها."
+    ]
+  },
+  "solution": {
+    "en": [
+      "The first screen starts with three figures: in the bank, to collect, to pay. Everything else explains them.",
+      "Each invoice carries one clear status, and a reminder goes out before the due date. Expenses are recorded from a photo of the receipt."
+    ],
+    "ar": [
+      "تبدأ الشاشة الأولى بثلاثة أرقام: الرصيد، والمستحق لنا، والمستحق علينا. وكل ما بعدها يشرحها.",
+      "لكل فاتورة حالة واحدة واضحة، ويُرسل تذكير قبل موعد الاستحقاق. ويُسجَّل المصروف من صورة الإيصال."
+    ]
+  },
+  "features": {
+    "en": [
+      "Balance, income and expenses together",
+      "Invoices with a clear status",
+      "Reminder before the due date",
+      "Expenses from a receipt photo",
+      "Connection to accounting software"
+    ],
+    "ar": [
+      "الرصيد والدخل والمصروفات معًا",
+      "فواتير بحالة واضحة",
+      "تذكير قبل موعد الاستحقاق",
+      "تسجيل المصروف من صورة",
+      "ربط ببرنامج المحاسبة"
+    ]
+  },
+  "images": [
+    {
+      "src": {
+        "en": "/work/finance-concept/main-en.webp",
+        "ar": "/work/finance-concept/main-ar.webp"
+      },
+      "type": "screen",
+      "alt": {
+        "en": "Dashboard with the bank balance and a chart of income and expenses",
+        "ar": "لوحة فيها رصيد البنك ورسم للدخل والمصروفات"
+      }
+    },
+    {
+      "src": {
+        "en": "/work/finance-concept/admin-en.webp",
+        "ar": "/work/finance-concept/admin-ar.webp"
+      },
+      "type": "screen",
+      "alt": {
+        "en": "Invoice list next to an open invoice",
+        "ar": "قائمة الفواتير وبجوارها فاتورة مفتوحة"
+      }
+    },
+    {
+      "src": {
+        "en": "/work/finance-concept/mobile-1-en.webp",
+        "ar": "/work/finance-concept/mobile-1-ar.webp"
+      },
+      "type": "phone",
+      "alt": {
+        "en": "Balance and latest invoices on a phone",
+        "ar": "الرصيد وآخر الفواتير على الهاتف"
+      }
+    },
+    {
+      "src": {
+        "en": "/work/finance-concept/mobile-2-en.webp",
+        "ar": "/work/finance-concept/mobile-2-ar.webp"
+      },
+      "type": "phone",
+      "alt": {
+        "en": "Recording an expense from a receipt photo",
+        "ar": "تسجيل مصروف من صورة إيصال"
+      }
+    }
+  ]
+}

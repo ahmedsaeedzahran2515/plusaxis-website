@@ -1,0 +1,110 @@
+{
+  "kind": "concept",
+  "order": 8,
+  "tint": "#d6e0fb",
+  "services": [
+    "mobile",
+    "web",
+    "integration",
+    "custom"
+  ],
+  "tech": [
+    "React Native",
+    "Node.js",
+    "PostgreSQL"
+  ],
+  "title": {
+    "en": "Stock control with barcode scanning",
+    "ar": "إدارة مخزون بمسح الباركود"
+  },
+  "industry": {
+    "en": "Warehouses",
+    "ar": "المخازن"
+  },
+  "summary": {
+    "en": "A map of the warehouse for the manager, and a phone app that tells staff which shelf to go to.",
+    "ar": "خريطة للمخزن أمام المدير، وتطبيق هاتف يخبر الموظف إلى أي رف يذهب."
+  },
+  "challenge": {
+    "en": [
+      "The number in the spreadsheet and the number on the shelf are rarely the same. The difference appears when a customer has already paid.",
+      "New staff need weeks to learn where everything is."
+    ],
+    "ar": [
+      "الرقم في ملف Excel والرقم على الرف نادرًا ما يتطابقان. ويظهر الفرق بعد أن يدفع العميل.",
+      "ويحتاج الموظف الجديد إلى أسابيع ليعرف مكان كل صنف."
+    ]
+  },
+  "solution": {
+    "en": [
+      "Every movement is recorded with a scan, at the shelf and not at the end of the day. The app shows one instruction at a time.",
+      "The manager opens a map that shows how full each shelf is and which products are about to run out."
+    ],
+    "ar": [
+      "تُسجَّل كل حركة بمسح الباركود عند الرف نفسه، وليس في نهاية اليوم. ويعرض التطبيق تعليمة واحدة في كل مرة.",
+      "ويفتح المدير خريطة توضح امتلاء كل رف والأصناف التي تقترب من النفاد."
+    ]
+  },
+  "features": {
+    "en": [
+      "Warehouse map showing full shelves",
+      "Receiving and picking by barcode",
+      "Warning before a product runs out",
+      "Purchase order from the warning",
+      "Works when the connection drops"
+    ],
+    "ar": [
+      "خريطة توضح امتلاء الأرفف",
+      "استلام وتجهيز بالباركود",
+      "تنبيه قبل نفاد الصنف",
+      "طلب شراء من التنبيه مباشرة",
+      "يعمل عند انقطاع الاتصال"
+    ]
+  },
+  "images": [
+    {
+      "src": {
+        "en": "/work/warehouse-concept/main-en.webp",
+        "ar": "/work/warehouse-concept/main-ar.webp"
+      },
+      "type": "screen",
+      "alt": {
+        "en": "Warehouse map with one shelf highlighted and products running low",
+        "ar": "خريطة المخزن وفيها رف مميز وأصناف تقترب من النفاد"
+      }
+    },
+    {
+      "src": {
+        "en": "/work/warehouse-concept/admin-en.webp",
+        "ar": "/work/warehouse-concept/admin-ar.webp"
+      },
+      "type": "screen",
+      "alt": {
+        "en": "Product list with quantities and status",
+        "ar": "قائمة الأصناف وكمياتها وحالتها"
+      }
+    },
+    {
+      "src": {
+        "en": "/work/warehouse-concept/mobile-1-en.webp",
+        "ar": "/work/warehouse-concept/mobile-1-ar.webp"
+      },
+      "type": "phone",
+      "alt": {
+        "en": "Scanning a box on arrival",
+        "ar": "مسح باركود صندوق عند الاستلام"
+      }
+    },
+    {
+      "src": {
+        "en": "/work/warehouse-concept/mobile-2-en.webp",
+        "ar": "/work/warehouse-concept/mobile-2-ar.webp"
+      },
+      "type": "phone",
+      "alt": {
+        "en": "Picking an order shelf by shelf",
+        "ar": "تجهيز طلب من رف إلى رف"
+      }
+    }
+  ]
+}

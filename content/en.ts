@@ -1,11 +1,12 @@
 import { servicesEn } from "./services.en.ts";
+import { storiesEn } from "./stories.en.ts";
 import type { Content } from "./types";
 export const en: Content = {
   dir: "ltr", langName: "English", otherLangName: "العربية",
   meta: {
     home: { title: "Software development company: web and mobile | PlusAxis", description: "PlusAxis is a software company that builds websites, web platforms and mobile apps and connects business systems, in English and Arabic." },
     services: { title: "Software development services for companies | PlusAxis", description: "Web development, mobile apps, systems integration and UI/UX design for companies. See what each service includes and which one fits you." },
-    work: { title: "Web and mobile work and concept projects | PlusAxis", description: "Complete screens for a store, a clinic, property search and delivery, with the challenge, solution and technology. Every concept is clearly marked." },
+    work: { title: "Web and mobile work and concept projects | PlusAxis", description: "Complete screens for stores, clinics, restaurants, warehouses and more, with the challenge, solution and technology. Every concept is clearly marked." },
     blog: { title: "Software advice for business owners | PlusAxis blog", description: "Practical articles for business owners: what an app costs, whether to buy or build a system, and how to choose a software company." },
     about: { title: "About PlusAxis: who we are and how we work", description: "Meet PlusAxis: who we are, our vision, mission and values, and the four stages your project goes through from idea to launch." },
     contact: { title: "Request a quote for a website or app | PlusAxis", description: "Describe what you need in a few minutes and request a quote for a website, platform, mobile app or system integration from PlusAxis." },
@@ -22,10 +23,10 @@ export const en: Content = {
     links: { home: "Home", services: "Services", work: "Work", blog: "Blog", about: "About", contact: "Request a quote", privacy: "Privacy policy", terms: "Terms of use" },
   },
   home: {
-    h1: "A software company building websites and apps for businesses", lead: "We design and develop websites, web platforms and mobile apps, and connect them to the systems your company runs on. Every project starts with a written scope and price.", heroNote: "Shown here: two concept projects by PlusAxis, a property portal and a delivery app.",
+    h1: "A software company building websites and apps for businesses", lead: "We design and develop websites, web platforms and mobile apps, and connect them to the systems your company runs on. Every project starts with a written scope and price.", heroNote: "The screens here come from concept projects by PlusAxis.",
     aboutTitle: "Who we are", aboutText: "PlusAxis is a software company for business owners and managers who need a website, an app or a system that supports their daily work. We handle design, development and launch, then hand over the code and accounts in your company’s name.", aboutMore: "About us and how we work",
     servicesTitle: "What we do", servicesLead: "One service, or a whole project from design to launch.",
-    workTitle: "Selected work", workLead: "Projects we have delivered, with the challenge, solution and technology on each page.", workLeadConcepts: "Concept projects we designed for four kinds of business, so you can see the screens and our thinking before you start with us.",
+    workTitle: "Selected work", workLead: "Projects we have delivered, with the challenge, solution and technology on each page.", workLeadConcepts: "Concept projects we designed for different kinds of business, so you can see the screens and our thinking before you start with us.",
     industriesTitle: "Industries we serve", industriesLead: "Practical experience in these fields.",
     whyTitle: "Why PlusAxis", whyLead: "Commitments you can hold us to during the project.",
     why: [{ name: "Scope and price before work starts", text: "You receive a document that states what is included, what is not and what it costs. Then you decide." }, { name: "Code and accounts in your name", text: "The repository, hosting and store accounts belong to your company from the start." }, { name: "A version to try as we build", text: "Each work cycle ends with something that runs, so you are not waiting for one final delivery." }, { name: "Arabic designed from the start", text: "We design right to left and left to right together and write the interface in both languages." }, { name: "Design and development in one team", text: "Whoever designs a screen follows it through development, so you get what you approved." }, { name: "Documentation others can use", text: "You receive a written guide, so any team can continue the project." }],
@@ -37,6 +38,7 @@ export const en: Content = {
     postsTitle: "From the blog",
   },
   cta: { title: "Tell us about your project and request a quote", text: "Write what you need in a few minutes. No technical description required." },
+  stories: storiesEn,
   servicesPage: { h1: "Software development services for companies", lead: "From your company website to a customer app and the systems behind it. Choose a service to see what it includes and what you receive.", chooseTitle: "Not sure which service you need?",
     choose: [{ say: "We want a website that explains our services and brings enquiries", service: "web", why: "A company website with an admin area and an enquiry form." }, { say: "We manage orders in Excel and WhatsApp", service: "web", why: "A platform that keeps orders in one place and shows who is responsible for each." }, { say: "Our customers order every week and ask where their orders are", service: "mobile", why: "An app with notifications and order tracking." }, { say: "We enter the same invoice in more than one program", service: "integration", why: "Connected programs, so the data moves by itself." }, { say: "Our system works but is hard to use", service: "design", why: "A redesign of the daily screens before you consider a new system." }] },
   servicePage: { forWho: "Who is it for?", includes: "What does it include?", receive: "What you receive", steps: "How it works", tech: "Technology", work: "Related work", faq: "Common questions", other: "Other services" },

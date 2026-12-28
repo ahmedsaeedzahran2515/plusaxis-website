@@ -21,14 +21,22 @@ export const tint = (p: Project) => ({ "--tint": p.tint }) as CSSProperties;
 export function ConceptTag({ project, locale }: { project: Project; locale: Locale }) {
   return project.kind === "concept" ? <span className="concept">{content[locale].common.concept}</span> : null;
 }
-export function WorkCard({ project, locale, wide, level = 3 }: { project: Project; locale: Locale; wide?: boolean; level?: 2 | 3 }) {
-  const screen = pick(project, locale, "screen"), phone = pick(project, locale, "phone"), H = `h${level}` as "h2" | "h3";
+/** A project's main picture. Projects without a cover show their first screen on their own colour. */
+export function Cover({ project, locale, sizes, first, plain }: { project: Project; locale: Locale; sizes: string; first?: boolean; plain?: boolean }) {
+  const c = project.cover[locale], s = c ?? project.images[locale][0], name = plain ? undefined : ({ viewTransitionName: `work-${project.slug}` } as CSSProperties);
+  if (!s) return null;
+  return <figure className={c ? "cover" : "cover bare"} style={{ ...tint(project), ...name }}><Picture src={s.src} small={s.small ?? s.src} alt={s.alt} sizes={sizes} first={first} width={s.width} height={s.height} /></figure>;
+}
+export function Picture({ src, small, alt, sizes, first, width = 1600, height = 1200 }: { src: string; small?: string; alt: string; sizes: string; first?: boolean; width?: number; height?: number }) {
+  // eslint-disable-next-line @next/next/no-img-element
+  return <img src={src} srcSet={`${small ?? src.replace(/\.webp$/, "-small.webp")} ${width / 2}w, ${src} ${width}w`} sizes={sizes} width={width} height={height} alt={alt} loading={first ? undefined : "lazy"} fetchPriority={first ? "high" : undefined} />;
+}
+export function WorkCard({ project, locale, level = 3 }: { project: Project; locale: Locale; level?: 2 | 3 }) {
+  const H = `h${level}` as "h2" | "h3";
   return (
-    <article className={wide ? "work wide" : "work"} style={tint(project)}>
-      <div className="work-art">{screen && <Screen shot={screen} sizes="(max-width: 760px) 92vw, 640px" />}{phone && <Screen shot={phone} sizes="180px" />}</div>
+    <article className="work" data-reveal><Cover project={project} locale={locale} sizes="(max-width: 760px) 92vw, 620px" />
       <div className="work-text"><p className="work-meta"><ConceptTag project={project} locale={locale} /><span>{project.industry[locale]}</span></p>
-        <H><a href={workHref(locale, project.slug)}>{project.title[locale]}</a></H><p>{project.summary[locale]}</p></div>
-    </article>
+        <H><a href={workHref(locale, project.slug)}>{project.title[locale]}</a></H><p>{project.summary[locale]}</p></div></article>
   );
 }
 export function FaqList({ title, items }: { title: string; items: Faq[] }) {
@@ -39,7 +47,7 @@ export function FaqList({ title, items }: { title: string; items: Faq[] }) {
 }
 export function Posts({ locale, items, level = 3 }: { locale: Locale; items: Article[]; level?: 2 | 3 }) {
   const H = `h${level}` as "h2" | "h3";
-  return <ul className="posts">{items.map((a) => <li key={a.slug}><p className="muted"><time dateTime={a.date}>{day(a.date, locale)}</time></p><H><a href={postHref(locale, a.slug)}>{a.title}</a></H><p className="muted">{a.description}</p></li>)}</ul>;
+  return <ul className="posts">{items.map((a) => <li key={a.slug} data-reveal><figure className="cover"><Picture src={a.image} alt="" sizes="(max-width: 760px) 92vw, 400px" height={1000} /></figure><div><p className="muted"><time dateTime={a.date}>{day(a.date, locale)}</time></p><H><a href={postHref(locale, a.slug)}>{a.title}</a></H><p className="muted">{a.description}</p></div></li>)}</ul>;
 }
 export const day = (date: string, l: Locale) => new Intl.DateTimeFormat(l === "ar" ? "ar-EG-u-nu-latn" : "en-GB", { dateStyle: "long", timeZone: "UTC" }).format(new Date(date));
 /** Minutes in the right grammatical form: Arabic has separate words for one, two, a few and many. */

@@ -54,13 +54,27 @@ JSON has no comments, so leave them out. `src` can also be `{ "en": "...", "ar":
 
 Client projects come before concepts. To retire a concept, delete its file. `npm run concepts` redraws the concept screens from `scripts/concepts`.
 
+Two more pictures are found by name in the same folder, and both are optional: `cover-en.webp` and `cover-ar.webp` (or one `cover.webp`, 1600 × 1000) for the gallery and the top of the page, and `wire-en.webp` and `wire-ar.webp` (same size as the first screen) for the wireframe comparison.
+
 ## Add an article
-Add two files with the same name to `content/articles`: `<name>.en.md` and `<name>.ar.md`. Start from an existing pair. The top block needs `title`, `seo`, `description`, `date` and `service`. The text supports `##` and `###` headings, paragraphs, `- ` lists, `**bold**` and `[links](/en/contact)`. Then run `npm run images`.
+Add two files with the same name to `content/articles`: `<name>.en.md` and `<name>.ar.md`. Start from an existing pair. The top block needs `title`, `seo`, `description`, `date`, `image` and `service`. The text supports `##` and `###` headings, paragraphs, `- ` lists, `**bold**` and `[links](/en/contact)`. Then run `npm run images`.
 
 ## Edit content
 - English is in `content/en.ts` and `content/services.en.ts`, Arabic in `content/ar.ts` and `content/services.ar.ts`. Both must match `content/types.ts`, so a missing translation stops the build.
 - After changing a page headline, run `npm run images` to redraw the share images.
 - Colours, sizes and spaces are in `styles/tokens.css`.
+
+## Movement
+`components/Motion.tsx` holds all scroll movement. Add `data-reveal` to an element to make it appear once, or `data-p="view"` to give it `--p`, its progress from 0 to 1, for use in the styles. The page always scrolls at its natural speed. Visitors who prefer less motion, or have no JavaScript, get the full page without it.
+
+## 3D pictures
+The pictures in `public/renders`, `public/reel` and the project covers were made with Blender from `scripts/scenes/scenes.py`. To redraw one:
+
+```sh
+pip install bpy                                    # Python 3.13
+python scripts/scenes/scenes.py property en out    # a project, a service, or a sequence: wide, tall
+node scripts/scenes/pack.mjs out
+```
 
 ## Add a language
 1. Add its code to `Locale` in `content/types.ts`.

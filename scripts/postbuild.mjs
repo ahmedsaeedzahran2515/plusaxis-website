@@ -44,6 +44,12 @@ writeFileSync(join(out, "_headers"), `/*
 
 /work/*
   Cache-Control: public, max-age=604800
+
+/reel/*
+  Cache-Control: public, max-age=604800
+
+/renders/*
+  Cache-Control: public, max-age=604800
 `);
 writeFileSync(join(out, "_routes.json"), JSON.stringify({ version: 1, include: ["/", "/api/*"], exclude: [] }));
 const sitemap = readFileSync(join(out, "robots.txt"), "utf8");
