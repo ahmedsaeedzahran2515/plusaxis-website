@@ -42,3 +42,5 @@ export function Posts({ locale, items, level = 3 }: { locale: Locale; items: Art
   return <ul className="posts">{items.map((a) => <li key={a.slug}><p className="muted"><time dateTime={a.date}>{day(a.date, locale)}</time></p><H><a href={postHref(locale, a.slug)}>{a.title}</a></H><p className="muted">{a.description}</p></li>)}</ul>;
 }
 export const day = (date: string, l: Locale) => new Intl.DateTimeFormat(l === "ar" ? "ar-EG-u-nu-latn" : "en-GB", { dateStyle: "long", timeZone: "UTC" }).format(new Date(date));
+/** Minutes in the right grammatical form: Arabic has separate words for one, two, a few and many. */
+export const length = (n: number, l: Locale) => new Intl.NumberFormat(l === "ar" ? "ar-EG-u-nu-latn" : "en", { style: "unit", unit: "minute", unitDisplay: "long" }).format(n);

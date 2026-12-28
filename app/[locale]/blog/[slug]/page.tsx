@@ -1,4 +1,4 @@
-import { Posts, day } from "@/components/Parts";
+import { Posts, day, length } from "@/components/Parts";
 import { Crumbs, Cta } from "@/components/Shell";
 import { articles, type Article } from "@/lib/articles";
 import { defineSlugPage } from "@/lib/page";
@@ -16,7 +16,7 @@ const { generateMetadata, Page } = defineSlugPage((l, slug) => articlePage(l, fi
   const a = page.article, b = t.blogPage, s = serviceKeys.includes(a.service) ? a.service : serviceKeys[0];
   return (
     <>
-      <article><header className="intro"><div className="wrap narrow"><Crumbs locale={locale} page={page} /><h1>{a.title}</h1><p className="muted">{b.published} <time dateTime={a.date}>{day(a.date, locale)}</time> · {a.minutes} {b.minutes}</p></div></header>
+      <article><header className="intro"><div className="wrap narrow"><Crumbs locale={locale} page={page} /><h1>{a.title}</h1><p className="muted">{b.published} <time dateTime={a.date}>{day(a.date, locale)}</time> · {b.minutes} {length(a.minutes, locale)}</p></div></header>
         <div className="wrap narrow prose">{a.blocks.map((x, i) => {
           if (x.kind === "ul") return <ul key={i}>{x.items.map((h) => <li key={h} dangerouslySetInnerHTML={{ __html: h }} />)}</ul>;
           const H = x.kind; return <H key={i} dangerouslySetInnerHTML={{ __html: x.html }} />;
