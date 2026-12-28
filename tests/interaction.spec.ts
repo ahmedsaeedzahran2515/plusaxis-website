@@ -78,3 +78,18 @@ test("buttons on a low phone stay clear of the opening picture", async ({ page }
   await page.setViewportSize({ width: 360, height: 640 });
   for (const l of locales) { await page.goto(`/${l}`); await page.waitForTimeout(300); const [b, a] = await page.evaluate(() => [document.querySelector(".reel .acts-row")!.getBoundingClientRect().bottom, document.querySelector(".reel-art")!.getBoundingClientRect()] as const).then(([x, y]) => [x, y.top + y.height * 0.2]); expect(b).toBeLessThanOrEqual(a!); }
 });
+for (const l of locales) test(`${l}: the planner builds a plan and hands it to the quote form`, async ({ page }) => {
+  const t = content[l].plan, f = content[l].contactPage.form; await page.goto(`/${l}/plan`); await expect(page.getByText(t.empty)).toBeVisible();
+  await page.getByLabel(t.kinds.clinic.name, { exact: true }).check(); await page.getByLabel(t.places.both, { exact: true }).check(); await page.getByLabel(f.needsList.payments, { exact: true }).check(); await page.getByLabel(t.userNames.staff, { exact: true }).uncheck();
+  const doc = page.locator(".plan-doc"); await expect(doc).toContainText(t.kinds.clinic.screens.customer[0]!); await expect(doc).not.toContainText(t.kinds.clinic.screens.staff[0]!); await expect(doc).toContainText(t.prepare.payments); await expect(doc).toContainText(t.prepare.mobile);
+  await page.getByRole("link", { name: t.send }).click(); await expect(page.locator("#type-mobile")).toBeChecked(); await expect(page.getByLabel(f.needsList.payments, { exact: true })).toBeChecked(); await expect(page.locator("#about")).toHaveValue(new RegExp(t.kinds.clinic.name)); await expect(page).toHaveURL(new RegExp(`/${l}/contact$`));
+});
+test("clinic example books a free time and shows it at reception", async ({ page }) => {
+  const b = content.ar.stories.trials.booking; await page.goto("/ar/work/clinic-concept"); await expect(page.getByLabel("10:00")).toBeDisabled(); await page.getByLabel("10:30").check(); await page.getByRole("button", { name: b.confirm }).click();
+  await expect(page.locator(".slots .mine")).toHaveText(b.you); await page.getByRole("button", { name: b.change }).click(); await expect(page.locator(".slots .mine")).toHaveCount(0);
+});
+test("kitchen example moves an order from new to delivered", async ({ page }) => {
+  const k = content.en.stories.trials.kitchen; await page.goto("/en/work/restaurant-concept"); await page.getByRole("button", { name: k.order }).click();
+  for (const [i, n] of k.next.entries()) { await page.getByRole("button", { name: `${n} #319` }).click(); await expect(page.locator(".demo-phone")).toContainText(k.status[i + 1]!); }
+  await expect(page.locator(".kitchen .mine")).toHaveCount(0); await page.getByRole("button", { name: k.again }).click(); await expect(page.getByRole("button", { name: k.order })).toBeVisible();
+});

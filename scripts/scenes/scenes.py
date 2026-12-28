@@ -123,6 +123,11 @@ def still(out, name, size=(1600, 1000), samples=36):
         room("#e9ebee", .85)
         for i, m in enumerate((white, black, red, white)): slab(.95, .95, .95, .2, m, (-2.4 + i * 1.6, (i % 2) * .7 - .2, 0), bevel=.06)
         tube([(-2.4 + i * 1.6, (i % 2) * .7 - .2, .48) for i in range(4)], .11, red); camera((0, -8.4, 4), (0, .2, .4), 48)
+    if name == "plan":
+        room("#15171b", 1.5); path = [(0, 0), (1, 0), (1, 1), (2, 1), (3, 1), (3, 2), (4, 2), (5, 2)]
+        for x in range(6):
+            for y in range(3): slab(.86, .86, .5 if (x, y) in path else .22, .14, red if (x, y) in path else white, ((x - 2.5) * .98, (y - 1) * .98, 0), bevel=.04)
+        ball(.33, black, (2.45, .98, .83)); camera((-2.2, -7.2, 4.8), (0, 0, .2), 56)
     if name == "lost":
         room("#15171b", 1.6)
         for x in range(7):

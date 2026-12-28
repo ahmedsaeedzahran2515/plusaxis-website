@@ -38,6 +38,8 @@ const { generateMetadata, Page } = definePage("home", (t, locale) => {
       <Build locale={locale} />
       <section className="section dark try"><div className="wrap"><div className="head"><h2>{t.stories.demo.title}</h2><p className="lead">{t.stories.demo.lead}</p></div><Demo t={t.stories.demo} /><p className="cap">{t.stories.demo.note}</p></div></section>
 
+      <section className="section plan-call"><div className="wrap"><figure className="cover"><Picture src="/renders/plan.webp" alt="" sizes="(max-width: 960px) 92vw, 620px" height={1000} /></figure><div data-reveal><h2>{t.plan.homeTitle}</h2><p className="lead">{t.plan.homeText}</p><a className="btn" href={href(locale, "plan")}>{t.plan.open}<Icon name="arrow" flip /></a></div></div></section>
+
       {company.industries.length > 0 && <section className="section soft"><div className="wrap"><div className="head"><h2>{h.industriesTitle}</h2><p className="lead">{h.industriesLead}</p></div>
         <ul className="plain-3">{company.industries.map((x) => <li key={x.name.en}><h3>{x.name[locale]}</h3><p className="muted">{x.text[locale]}</p></li>)}</ul></div></section>}
 

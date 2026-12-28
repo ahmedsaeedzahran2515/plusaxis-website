@@ -56,6 +56,8 @@ async function load(slug: string): Promise<Project> {
 export const projects: Project[] = (await Promise.all(readdirSync(folder).filter((f) => f.endsWith(".json")).map((f) => load(f.slice(0, -5)))))
   .sort((a, b) => Number(a.kind === "concept") - Number(b.kind === "concept") || a.order - b.order);
 export const hasClientWork = projects.some((p) => p.kind === "client");
+/** Projects whose page has an interactive example. */
+export const hasTrial = (p: Project) => ["store-concept", "clinic-concept", "restaurant-concept"].includes(p.slug);
 export const projectFor = (service: ServiceKey) => projects.filter((p) => p.services.includes(service));
 
 /** The picture that stands for a service. Services without their own use a project cover. */

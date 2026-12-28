@@ -1,4 +1,5 @@
 import { servicesEn } from "./services.en.ts";
+import { plannerEn } from "./planner.en.ts";
 import { storiesEn } from "./stories.en.ts";
 import type { Content } from "./types";
 export const en: Content = {
@@ -7,6 +8,7 @@ export const en: Content = {
     home: { title: "Software development company: web and mobile | PlusAxis", description: "PlusAxis is a software company that builds websites, web platforms and mobile apps and connects business systems, in English and Arabic." },
     services: { title: "Software development services for companies | PlusAxis", description: "Web development, mobile apps, systems integration and UI/UX design for companies. See what each service includes and which one fits you." },
     work: { title: "Web and mobile work and concept projects | PlusAxis", description: "Complete screens for stores, clinics, restaurants, warehouses and more, with the challenge, solution and technology. Every concept is clearly marked." },
+    plan: { title: "Plan your software project: first version scope | PlusAxis", description: "Choose the type of project and who will use it. Get the screens for a first version, what can wait and what to prepare before you ask for a quote." },
     blog: { title: "Software advice for business owners | PlusAxis blog", description: "Practical articles for business owners: what an app costs, whether to buy or build a system, and how to choose a software company." },
     about: { title: "About PlusAxis: who we are and how we work", description: "Meet PlusAxis: who we are, our vision, mission and values, and the four stages your project goes through from idea to launch." },
     contact: { title: "Request a quote for a website or app | PlusAxis", description: "Describe what you need in a few minutes and request a quote for a website, platform, mobile app or system integration from PlusAxis." },
@@ -20,7 +22,7 @@ export const en: Content = {
     note: "Names and figures inside concept projects are illustrations, not client data.",
     concept: "Concept project by PlusAxis", conceptNote: "We designed this concept to show how we approach this kind of project. It was not made for a client, and the data on the screens is illustrative.",
     details: "Details", allWork: "All work", allServices: "All services", allPosts: "All articles",
-    links: { home: "Home", services: "Services", work: "Work", blog: "Blog", about: "About", contact: "Request a quote", privacy: "Privacy policy", terms: "Terms of use" },
+    links: { home: "Home", services: "Services", work: "Work", plan: "Plan your project", blog: "Blog", about: "About", contact: "Request a quote", privacy: "Privacy policy", terms: "Terms of use" },
   },
   home: {
     h1: "A software company building websites and apps for businesses", lead: "We design and develop websites, web platforms and mobile apps, and connect them to the systems your company runs on. Every project starts with a written scope and price.", heroNote: "The screens here come from concept projects by PlusAxis.",
@@ -45,6 +47,7 @@ export const en: Content = {
   services: servicesEn,
   workPage: { h1: "Our work in web and mobile", lead: "Each project page explains the challenge, the solution, the features and the technology.", leadConcepts: "These are concept projects we designed for different kinds of business. They were not made for clients. Open one to see its full screens and how we solved the problem.", filter: "Filter by service", all: "All", count: "Results:" },
   projectPage: { challenge: "The challenge", solution: "The solution", features: "Main features", tech: "Technology", result: "The result", screens: "Project screens", client: "Client", industry: "Industry", services: "Services", visit: "Visit the project", next: "Next project", like: "Need something similar?" },
+  plan: plannerEn,
   blogPage: { h1: "Software articles for business owners", lead: "Practical answers before you start a project or sign a contract.", published: "Published", minutes: "Reading time:", more: "More articles", related: "Related service", relatedText: "See what it includes and how we start.", contents: "In this article", feed: "PlusAxis articles" },
   about: {
     h1: "A software company that works with business owners", lead: "We design, develop and launch websites, platforms and apps, and connect them to the systems your company already uses.",

@@ -37,3 +37,4 @@
 
 /* Low phones: the words need the room, so the scene starts further down. */
 @media (max-width: 760px) and (max-height: 760px) { .reel-pin { padding-top: calc(var(--header) + var(--s-3)); } .reel-text { gap: var(--s-3); } .reel-text h1, [lang="ar"] .reel-text h1 { font-size: 1.875rem; } .reel-text .lead { font-size: 1rem; line-height: 1.5; } .reel .acts-row .btn { padding-inline: var(--s-4); min-height: 2.875rem; } .moving .reel-art { transform: translate(var(--half), -50%) translateY(calc((1 - var(--o)) * 42svh)) scale(calc(0.9 + var(--o) * 0.2)); } }
+.plan-call .wrap { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: var(--s-7) 6%; align-items: center; } .plan-call h2 { font-size: var(--t-h1); } .plan-call .lead { margin-block: var(--s-4) var(--s-6); } @media (max-width: 960px) { .plan-call .wrap { grid-template-columns: minmax(0, 1fr); } }

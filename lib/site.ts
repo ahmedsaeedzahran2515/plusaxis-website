@@ -1,7 +1,7 @@
 import { company } from "../content/company.ts";
 import type { Locale, ServiceKey, StaticKey } from "../content/types.ts";
 
-export const paths: Record<StaticKey, string> = { home: "", services: "/services", work: "/work", blog: "/blog", about: "/about", contact: "/contact", privacy: "/privacy", terms: "/terms" };
+export const paths: Record<StaticKey, string> = { home: "", services: "/services", work: "/work", plan: "/plan", blog: "/blog", about: "/about", contact: "/contact", privacy: "/privacy", terms: "/terms" };
 export const serviceSlugs: Record<ServiceKey, string> = { web: "web-platforms", mobile: "mobile-apps", custom: "custom-systems", store: "online-stores", integration: "systems-integration", design: "interface-design", support: "support-maintenance" };
 export const serviceKeys = company.services;
 

@@ -36,6 +36,7 @@ header.intro .cover { margin-top: var(--s-6); } .aims > div { background: var(--
 @media (max-width: 960px) { .a-intro.c-intro .wrap { min-height: 0; } .a-intro.c-intro .wrap > div { padding-block: var(--s-7) 0; } .a-intro.lost img { width: 100%; } .a-intro .wrap { min-height: 0; padding-inline: 0; } .a-intro .wrap > div { padding: var(--s-7) var(--gutter) 0; } .a-intro img, [dir="rtl"] .a-intro img { position: static; width: 100%; height: auto; mask-image: linear-gradient(transparent, black 30%); } }
 @media (max-width: 760px) { .moving .stages::before { display: none; } .p-hero .cover img { aspect-ratio: 1.4; } }
 
+.a-intro.c-intro img { width: 56%; } @media (max-width: 1200px) and (min-width: 961px) { .a-intro.c-intro img { width: 48%; } } @media (max-width: 960px) { .a-intro.c-intro img { width: 100%; } }
 .c-intro img { object-position: 50% 45%; } .lost .btn.ghost { background: var(--glass); }
 /* Reading */
 .read { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 46rem) minmax(0, 1fr); gap: var(--s-8); } .read .prose { grid-column: 2; grid-row: 1; } .read .prose h2 { scroll-margin-top: calc(var(--header) + var(--s-5)); }
