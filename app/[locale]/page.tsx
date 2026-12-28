@@ -13,15 +13,15 @@ import "@/styles/home.css";
 import "@/styles/stories.css";
 
 const { generateMetadata, Page } = definePage("home", (t, locale) => {
-  const h = t.home, tools = h.tech.map((x) => x.tools.split(" · ")), reel = (kind: string, n: string) => `/reel/${kind}-${locale}/${n}.webp`;
+  const h = t.home, tools = h.tech.map((x) => x.tools.split(" · ")), reel = (kind: string, n: string) => `/hero/${kind}-${locale}/${n}.webp`;
   return (
     <>
       <section className="reel" data-p="pin"><div className="reel-pin">
         <div className="wrap reel-text"><h1>{h.h1}</h1><p className="lead">{h.lead}</p>
           <div className="acts-row"><a className="btn" href={href(locale, "contact")}>{t.common.quote}</a><a className="btn ghost" href={href(locale, "work")}>{t.common.seeWork}</a></div></div>
         <Reel lang={locale}><picture>
-          <source media="(max-width: 760px) and (prefers-reduced-motion: reduce)" srcSet={reel("tall", "35")} width={810} height={990} /><source media="(max-width: 760px)" srcSet={reel("tall", "00")} width={810} height={990} />
-          <source media="(prefers-reduced-motion: reduce)" srcSet={reel("wide", "47")} />
+          <source media="(max-width: 760px) and (prefers-reduced-motion: reduce)" srcSet={reel("tall", "70")} width={810} height={990} /><source media="(max-width: 760px)" srcSet={reel("tall", "00")} width={810} height={990} />
+          <source media="(prefers-reduced-motion: reduce)" srcSet={reel("wide", "94")} />
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={reel("wide", "00")} width={1440} height={810} alt="" fetchPriority="high" /></picture></Reel>
         <p className="reel-hint" aria-hidden="true">{t.stories.scroll}<Icon name="down" /></p><p className="reel-note">{h.heroNote}</p>

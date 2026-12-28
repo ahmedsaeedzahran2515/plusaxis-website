@@ -22,5 +22,5 @@ A business owner should understand within five seconds that PlusAxis is a softwa
 - A concept project carries the label "Concept project by PlusAxis" on its card and on its page.
 - Headings say what the section contains.
 - Logo files in `public/brand` are never edited. Red is for action and emphasis, black for selected sections, white for the rest.
-- Movement explains something or shows the work. It never changes the scroll speed, plays once, and disappears for visitors who prefer less motion.
+- Movement explains something or shows the work. Everything that follows the scroll shares one smoothed clock in `components/Motion.tsx`. It never changes the scroll speed, plays once, and disappears for visitors who prefer less motion.
 - A changed address gets a 301 in `public/_redirects`.

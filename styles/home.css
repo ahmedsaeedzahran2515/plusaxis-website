@@ -4,7 +4,10 @@
 .reel-text { position: relative; z-index: 2; display: grid; justify-items: center; text-align: center; gap: clamp(1rem, 2.4svh, 1.5rem); }
 .reel-text h1 { max-width: 25ch; font-size: clamp(2.125rem, min(1.2rem + 3.4vw, 8svh), 4.5rem); } [lang="ar"] .reel-text h1 { font-size: clamp(2.0625rem, min(1.1rem + 3.2vw, 7.4svh), 4.125rem); max-width: 21ch; } .reel-text .lead { max-width: 56ch; } .reel .acts-row { justify-content: center; }
 .reel .btn.ghost { box-shadow: inset 0 0 0 1.5px var(--line-strong); background: var(--glass); } .reel .btn.ghost:hover { background: var(--raised); } .reel :focus-visible { outline-color: var(--white); }
-.reel-art { position: relative; z-index: 1; justify-self: center; width: min(100vw, 150svh); aspect-ratio: 16 / 9; mask-image: linear-gradient(transparent, black 14%, black 88%, transparent), linear-gradient(90deg, transparent, black 9%, black 91%, transparent); mask-composite: intersect; }
+.reel-art { position: relative; z-index: 1; justify-self: center; width: min(100vw, 150svh); aspect-ratio: 16 / 9; }
+/* The edges fade under two gradients. A mask here would be redrawn on every frame of the movement. */
+.reel-art::after { content: ""; position: absolute; inset: -1px; background: linear-gradient(var(--void), transparent 14%, transparent 88%, var(--void)), linear-gradient(90deg, var(--void), transparent 9%, transparent 91%, var(--void)); }
+.moving .reel-art, .moving .reel-text { will-change: transform; }
 .reel-art img, .reel-art canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; } .reel-art canvas { opacity: 0; } .reel-art canvas.on { opacity: 1; }
 .reel-note { position: absolute; z-index: 2; bottom: var(--s-5); inset-inline: var(--gutter); text-align: center; font-size: var(--t-small); color: var(--on-dark-2); }
 .reel-hint { display: none; }
@@ -29,7 +32,7 @@
 
 @media (max-width: 960px) { .bento > li, .bento > li:nth-child(n) { grid-column: span 6; height: 27rem; } .bento > li:last-child:nth-child(odd) { grid-column: 1 / -1; } .why ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 760px) {
-  .reel-art { width: 100%; aspect-ratio: 9 / 11; margin-top: -4%; mask-image: linear-gradient(transparent, black 10%, black 92%, transparent); } .moving .reel { height: 230svh; }
+  .reel-art { width: 100%; aspect-ratio: 9 / 11; margin-top: -4%; } .reel-art::after { background: linear-gradient(var(--void), transparent 10%, transparent 92%, var(--void)), linear-gradient(90deg, var(--void), transparent 6%, transparent 94%, var(--void)); } .moving .reel { height: 230svh; }
   .moving .reel-art { width: min(100vw, 78svh); transform: translate(var(--half), -50%) translateY(calc((1 - var(--o)) * 30svh)) scale(calc(0.96 + var(--o) * 0.14)); } .moving .reel-hint { display: none; } .reel .acts-row .btn { flex: 0 1 auto; }
   .bento > li:nth-child(n) { grid-column: 1 / -1; height: auto; grid-template-rows: auto auto; } .why ul { grid-template-columns: minmax(0, 1fr); } .why li { grid-template-columns: 2.75rem minmax(0, 1fr); column-gap: var(--s-4); } .why li > svg { margin: 0; grid-row: 1 / 3; }
 }

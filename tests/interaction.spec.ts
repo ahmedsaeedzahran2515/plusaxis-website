@@ -93,3 +93,29 @@ test("kitchen example moves an order from new to delivered", async ({ page }) =>
   for (const [i, n] of k.next.entries()) { await page.getByRole("button", { name: `${n} #319` }).click(); await expect(page.locator(".demo-phone")).toContainText(k.status[i + 1]!); }
   await expect(page.locator(".kitchen .mine")).toHaveCount(0); await page.getByRole("button", { name: k.again }).click(); await expect(page.getByRole("button", { name: k.order })).toBeVisible();
 });
+test("opening scene moves evenly under a mouse wheel and rests on one picture", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 }); await page.goto("/ar"); await page.mouse.move(700, 500); await expect(page.locator(".reel canvas")).toHaveClass(/on/, { timeout: 15_000 });
+  await page.evaluate(() => {
+    const w = window as unknown as { log: number[]; mix: number }, art = document.querySelector(".reel-art")!, draw = CanvasRenderingContext2D.prototype.drawImage; w.log = []; w.mix = 1;
+    CanvasRenderingContext2D.prototype.drawImage = function (this: CanvasRenderingContext2D, ...a: unknown[]) { w.mix = this.globalAlpha; (draw as (...x: unknown[]) => void).apply(this, a); } as typeof draw;
+    const step = () => { w.log.push(new DOMMatrix(getComputedStyle(art).transform).f); requestAnimationFrame(step); }; requestAnimationFrame(step);
+  });
+  for (let i = 0; i < 8; i++) { await page.mouse.wheel(0, 100); await page.waitForTimeout(90); }
+  await page.waitForTimeout(900);
+  const { log, mix } = await page.evaluate(() => { const w = window as unknown as { log: number[]; mix: number }; return { log: w.log, mix: w.mix }; });
+  const steps = log.slice(1).map((y, i) => y - log[i]!).filter((d) => Math.abs(d) > 0.01);
+  expect(steps.length).toBeGreaterThan(10); expect(steps.filter((d) => d > 0.5), "never moves backwards").toEqual([]);
+  expect(Math.max(...steps.map(Math.abs)), "largest jump in one frame").toBeLessThan(45); // a 100 px wheel step moved the scene at once before
+  expect(mix).toBe(1);
+});
+test("every picture of the opening scene is published", async ({ request }) => {
+  for (const [kind, n] of [["wide", 95], ["tall", 71]] as const) for (const l of locales) expect((await Promise.all(Array.from({ length: n }, (_, i) => request.get(`/hero/${kind}-${l}/${String(i).padStart(2, "0")}.webp`)))).filter((r) => r.headers()["content-type"] !== "image/webp").length).toBe(0);
+});
+test("property example filters the list and the map together", async ({ page }) => {
+  const s = content.ar.stories.trials.search; await page.goto("/ar/work/property-concept"); await expect(page.locator(".homes-list li")).toHaveCount(3); await page.getByLabel(s.more[1]).check(); await expect(page.locator(".homes-list li")).toHaveCount(1); await expect(page.locator(".homes-map .on")).toHaveCount(1);
+  await page.getByLabel(s.budget).fill("3"); await expect(page.getByText(s.none)).toBeVisible(); await page.getByRole("button", { name: s.clear }).click(); await expect(page.locator(".homes-list li")).toHaveCount(4);
+});
+test("finance example moves money from owed to the bank", async ({ page }) => {
+  const m = content.en.stories.trials.money; await page.goto("/en/work/finance-concept"); for (let i = 0; i < 4; i++) await page.getByRole("button", { name: m.pay }).first().click();
+  await expect(page.locator(".purse")).toContainText("1,061,050"); await expect(page.locator(".purse")).toContainText(m.all); await page.getByRole("button", { name: m.undo }).first().click(); await expect(page.locator(".purse")).toContainText("935,050");
+});
