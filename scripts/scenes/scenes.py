@@ -104,6 +104,31 @@ def still(out, name, size=(1600, 1000), samples=36):
         area((-2, -4, 6), (0, 0, .5), (4, 3), 260)
         for i in range(5): slab(3.4 - i * .42, 2.3 - i * .28, .16, .2, [black, white, black, white, red][i], (0, 0, i * .42 + .05), bevel=.03, rot=(0, 0, math.radians(8 + i * 9)))
         camera((0, -8, 3.6), (0, 0, 1), 62)
+    if name == "contact":
+        room("#15171b", 1.5); up = math.radians(90)
+        slab(2.9, 1.75, .3, .5, white, (-.55, .1, 1.35), bevel=.06, rot=(up, 0, .22)); slab(2.2, 1.35, .3, .42, red, (1.15, 1.15, 2.0), bevel=.06, rot=(up, 0, -.2))
+        for i in range(3): ball(.17, red, (-1.2 + i * .62, -.36 + i * .14, 1.35))
+        camera((0, -8, 2.3), (.1, .3, 1.35), 58)
+    if name == "platform":
+        room("#c9ced6", .85); tilt = math.radians(7)
+        slab(5, 1.1, .14, .12, white, (0, 0, .92), bevel=.04, rot=(0, tilt, 0)); ball(.42, red, (0, 0, .42))
+        slab(1.7, .16, 1.15, .06, black, (-1.4, 0, 1.24), bevel=.04, rot=(0, tilt, 0)); slab(.62, .16, 1.25, .06, red, (1.55, 0, .87), bevel=.04, rot=(0, tilt, 0))
+        camera((0, -8.4, 2.6), (0, 0, 1), 50)
+    if name == "brief":
+        room("#15171b", 1.6)
+        for i in range(3): slab(2.5, 3.2, .1, .16, [black, grey, white][i], (.12 * (2 - i), 0, .12 * i), bevel=.03, rot=(0, 0, math.radians(14 - i * 7)))
+        for i, w in enumerate((1.1, 1.7, 1.7, 1.3)): slab(w, .16, .05, .07, red if i == 0 else grey, (-.85 + w / 2, 1.05 - i * .5, .35), bevel=.015)
+        tube([(1.0, -1.5, .5), (2.3, .7, .95)], .11, red); camera((0, -6.2, 5.6), (.15, -.05, .2), 52)
+    if name == "connect":
+        room("#e9ebee", .85)
+        for i, m in enumerate((white, black, red, white)): slab(.95, .95, .95, .2, m, (-2.4 + i * 1.6, (i % 2) * .7 - .2, 0), bevel=.06)
+        tube([(-2.4 + i * 1.6, (i % 2) * .7 - .2, .48) for i in range(4)], .11, red); camera((0, -8.4, 4), (0, .2, .4), 48)
+    if name == "lost":
+        room("#15171b", 1.6)
+        for x in range(7):
+            for y in range(4):
+                if (x, y) != (4, 1): slab(.72, .72, .4, .14, white, ((x - 3) * .95, (y - 1.4) * .95, 0), bevel=.04)
+        ball(.36, red, (1.3, -2.15, .36)); camera((0, -7.2, 5), (.3, -.5, 0), 54)
     save(f"{out}/{name}.png")
 
 

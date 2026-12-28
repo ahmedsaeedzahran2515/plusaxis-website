@@ -23,7 +23,7 @@ export interface Service {
   faq: Faq[];
 }
 export interface FormText {
-  type: string; unsure: string;
+  type: string; unsure: string; like: string;
   needs: string; needsHint: string; needsList: Record<"admin" | "payments" | "notifications" | "bilingual" | "reports" | "existing", string>;
   about: string; aboutHint: string; aboutPlaceholder: string;
   timing: string; timings: Record<"soon" | "quarter" | "later" | "exploring", string>;
@@ -62,7 +62,7 @@ export interface Content {
   services: Record<ServiceKey, Service>;
   workPage: { h1: string; lead: string; leadConcepts: string; filter: string; all: string; count: string };
   projectPage: { challenge: string; solution: string; features: string; tech: string; result: string; screens: string; client: string; industry: string; services: string; visit: string; next: string; like: string };
-  blogPage: { h1: string; lead: string; published: string; minutes: string; more: string; related: string; relatedText: string };
+  blogPage: { h1: string; lead: string; published: string; minutes: string; more: string; related: string; relatedText: string; contents: string; feed: string };
   about: {
     h1: string; lead: string; whoTitle: string; who: string[];
     visionTitle: string; vision: string; missionTitle: string; mission: string;
@@ -83,6 +83,11 @@ export interface Stories {
   build: { title: string; lead: string; live: string; notes: string[] };
   problems: { title: string; lead: string; see: string; tabs: { say: string; title: string; text: string; points: [string, string, string]; project: string }[] };
   flow: { title: string; lead: string; steps: { name: string; text: string }[] };
+  demo: {
+    title: string; lead: string; note: string; customer: string; team: string; product: string; quantity: string; more: string; less: string; order: string; progress: string;
+    states: Four<string>; phone: Four<string>; phoneText: Four<string>; next: [string, string, string]; again: string;
+    stock: string; invoices: string; sales: string; others: [string, string]; logTitle: string; logEmpty: string; log: string[];
+  };
   compare: { title: string; text: string; before: string; after: string; drag: string };
   phones: { title: string; text: string };
   pictures: Record<string, string>;

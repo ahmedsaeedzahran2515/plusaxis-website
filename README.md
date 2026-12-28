@@ -76,6 +76,9 @@ python scripts/scenes/scenes.py property en out    # a project, a service, or a 
 node scripts/scenes/pack.mjs out
 ```
 
+## Links that fill the quote form
+`/en/contact?type=mobile` selects a service and `/en/contact?like=store-concept` starts from a project. Service and project pages use them already.
+
 ## Add a language
 1. Add its code to `Locale` in `content/types.ts`.
 2. Copy `content/en.ts`, translate it, and list it in `content/index.ts`.

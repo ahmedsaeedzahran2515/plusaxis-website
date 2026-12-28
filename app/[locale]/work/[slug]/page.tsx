@@ -31,7 +31,7 @@ const { generateMetadata, Page } = defineSlugPage((l, slug) => projectPage(l, fi
       <Sketch locale={locale} project={p} />
       {p.result && <section className="section"><div className="wrap split"><h2>{c.result}</h2><p className="say">{p.result[locale]}</p></div></section>}
       {next && next !== p && <section className="p-next"><div className="wrap"><div><p className="muted">{c.next}</p><h2><a href={workHref(locale, next.slug)}>{next.title[locale]}<Icon name="arrow" flip /></a></h2></div><Cover project={next} locale={locale} sizes="(max-width: 760px) 92vw, 560px" /></div></section>}
-      <Cta locale={locale} title={c.like} />
+      <Cta locale={locale} title={c.like} about={`?like=${p.slug}`} />
     </>
   );
 });

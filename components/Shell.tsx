@@ -4,6 +4,7 @@ import { company } from "@/content/company";
 import type { StaticKey } from "@/content/types";
 import { contacts, href, serviceHref, serviceKeys } from "@/lib/site";
 import { trail, type PageInfo } from "@/lib/pages";
+import { pictureFor } from "@/lib/projects";
 import { pageJsonLd } from "@/lib/seo";
 import { Icon } from "./Icon";
 import { LangLink } from "./LangLink";
@@ -17,7 +18,7 @@ export function Shell({ locale, page, children }: { locale: Locale; page: PageIn
   const t = content[locale], c = t.common, ways = contacts(c), wa = ways.find((w) => w.kind === "whatsapp");
   const other = locales.find((l) => l !== locale) as Locale;
   const section = page && (page.kind === "static" ? page.key : { service: "services", project: "work", article: "blog" }[page.kind]);
-  const links = nav.map((k) => <a key={k} href={href(locale, k)} aria-current={section === k ? (page?.kind === "static" ? "page" : "true") : undefined}>{c.links[k]}</a>);
+  const link = (k: StaticKey) => <a key={k} href={href(locale, k)} aria-current={section === k ? (page?.kind === "static" ? "page" : "true") : undefined}>{c.links[k]}</a>;
   const over = section === "home";
   const onContact = section === "contact";
   return (
@@ -26,7 +27,7 @@ export function Shell({ locale, page, children }: { locale: Locale; page: PageIn
       <a className="skip" href="#main">{c.skip}</a>
       <header className={over ? "top over" : "top"}><div className="wrap">
         <a className="logo" href={href(locale, "home")} aria-label={c.home}><Logo on="light" alt="" />{over && <Logo alt="" />}</a>
-        <nav className="nav" aria-label={c.mainNav}>{links}</nav>
+        <nav className="nav" aria-label={c.mainNav}>{link("services")}<button type="button" className="more-btn" popoverTarget="services-menu" aria-label={c.allServices}><Icon name="chevron" /></button>{nav.slice(1).map(link)}</nav>
         <div className="acts">
           <LangLink to={other} href={`/${other}${page?.path ?? ""}`} label={t.otherLangName} />
           {wa && <a className="icon-btn" href={wa.url} aria-label={c.whatsapp}><Icon name="whatsapp" /></a>}
@@ -34,7 +35,8 @@ export function Shell({ locale, page, children }: { locale: Locale; page: PageIn
           <button type="button" className="menu-btn" popoverTarget="menu" aria-label={c.menu}><Icon name="menu" /></button>
         </div>
       </div></header>
-      <nav id="menu" popover="auto" className="menu" aria-label={c.menu}>{links}<a className="btn" href={href(locale, "contact")}>{c.quote}</a></nav>
+      <nav id="services-menu" popover="auto" className="drop" aria-label={c.links.services}><ul className="wrap">{serviceKeys.map((k) => <li key={k}><Picture {...pictureFor(k, locale, "")} sizes="280px" /><a href={serviceHref(locale, k)}>{t.services[k].name}</a><p>{t.services[k].tags.slice(0, 3).join(" · ")}</p></li>)}</ul></nav>
+      <nav id="menu" popover="auto" className="menu" aria-label={c.menu}>{nav.map(link)}<a className="btn" href={href(locale, "contact")}>{c.quote}</a></nav>
       <main id="main" tabIndex={-1}>{children}</main>
       <footer className={onContact ? "foot dark" : "foot dark docked"}><div className="wrap">
         <div className="foot-in">
@@ -61,10 +63,10 @@ export function Crumbs({ locale, page }: { locale: Locale; page: PageInfo }) {
 }
 
 /** The closing call to action, with every contact method that exists. */
-export function Cta({ locale, title }: { locale: Locale; title?: string }) {
+export function Cta({ locale, title, about = "" }: { locale: Locale; title?: string; about?: string }) {
   const t = content[locale], ways = contacts(t.common);
   return (
     <section className="cta red"><figure aria-hidden="true"><Picture src={`/renders/mobile-${locale}.webp`} alt="" sizes="(max-width: 960px) 92vw, 760px" /></figure><div className="wrap"><div data-reveal><h2>{title ?? t.cta.title}</h2><p>{t.cta.text}</p></div>
-      <div className="cta-acts"><a className="btn ink" href={href(locale, "contact")}>{t.common.quote}<Icon name="arrow" flip /></a>{ways.map((w) => <a key={w.url} className="btn line" href={w.url}><Icon name={w.kind} /><bdi>{w.label}</bdi></a>)}</div><p className="cap">{t.home.heroNote}</p></div></section>
+      <div className="cta-acts"><a className="btn ink" href={`${href(locale, "contact")}${about}`}>{t.common.quote}<Icon name="arrow" flip /></a>{ways.map((w) => <a key={w.url} className="btn line" href={w.url}><Icon name={w.kind} /><bdi>{w.label}</bdi></a>)}</div><p className="cap">{t.home.heroNote}</p></div></section>
   );
 }
