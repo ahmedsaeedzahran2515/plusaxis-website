@@ -1,0 +1,109 @@
+{
+  "kind": "concept",
+  "order": 1,
+  "tint": "#e4e9f1",
+  "services": [
+    "web",
+    "mobile",
+    "design"
+  ],
+  "tech": [
+    "Next.js",
+    "TypeScript",
+    "PostgreSQL"
+  ],
+  "title": {
+    "en": "Property search with map and viewings",
+    "ar": "بوابة عقارات بخريطة وحجز معاينات"
+  },
+  "industry": {
+    "en": "Real estate",
+    "ar": "العقارات"
+  },
+  "summary": {
+    "en": "A property portal where buyers compare homes on a list and a map, read the payment plan and book a viewing.",
+    "ar": "بوابة يقارن فيها المشتري العقارات في قائمة وخريطة، ويرى خطة السداد ويحجز معاينة."
+  },
+  "challenge": {
+    "en": [
+      "Buyers compare many listings and lose track of what separates them, especially when the price, area and payment plan are written differently each time.",
+      "Agents answer the same questions by message, then agree on viewing times one by one."
+    ],
+    "ar": [
+      "يقارن المشتري إعلانات كثيرة ويصعب عليه معرفة الفرق بينها، خاصة حين يُكتب السعر والمساحة وخطة السداد بطريقة مختلفة كل مرة.",
+      "ويجيب الوسيط عن الأسئلة نفسها في الرسائل، ثم يتفق على مواعيد المعاينة واحدًا واحدًا."
+    ]
+  },
+  "solution": {
+    "en": [
+      "Every listing uses the same order: price, type, location, then rooms and area. The list and map sit side by side, and the selected home stands out in both.",
+      "The property page shows the payment plan as three clear parts and offers viewing times next to it."
+    ],
+    "ar": [
+      "كل إعلان بالترتيب نفسه: السعر ثم النوع ثم الموقع ثم الغرف والمساحة. القائمة بجوار الخريطة، والعقار المختار مميز في الاثنتين.",
+      "وتعرض صفحة العقار خطة السداد في ثلاثة أجزاء واضحة، وبجوارها مواعيد المعاينة."
+    ]
+  },
+  "features": {
+    "en": [
+      "List and map together",
+      "Saved searches with alerts",
+      "Visual payment plan",
+      "Viewing times to book",
+      "Questions to the agent from the page"
+    ],
+    "ar": [
+      "قائمة وخريطة معًا",
+      "حفظ البحث مع تنبيهات",
+      "خطة سداد مرئية",
+      "حجز موعد المعاينة",
+      "سؤال الوسيط من الصفحة"
+    ]
+  },
+  "images": [
+    {
+      "src": {
+        "en": "/work/property-concept/main-en.webp",
+        "ar": "/work/property-concept/main-ar.webp"
+      },
+      "type": "screen",
+      "alt": {
+        "en": "Property results beside a map with prices",
+        "ar": "نتائج العقارات بجوار خريطة عليها الأسعار"
+      }
+    },
+    {
+      "src": {
+        "en": "/work/property-concept/admin-en.webp",
+        "ar": "/work/property-concept/admin-ar.webp"
+      },
+      "type": "screen",
+      "alt": {
+        "en": "Property page with pictures, payment plan and viewing times",
+        "ar": "صفحة عقار فيها الصور وخطة السداد ومواعيد المعاينة"
+      }
+    },
+    {
+      "src": {
+        "en": "/work/property-concept/mobile-1-en.webp",
+        "ar": "/work/property-concept/mobile-1-ar.webp"
+      },
+      "type": "phone",
+      "alt": {
+        "en": "Property list on a phone",
+        "ar": "قائمة العقارات على الهاتف"
+      }
+    },
+    {
+      "src": {
+        "en": "/work/property-concept/mobile-2-en.webp",
+        "ar": "/work/property-concept/mobile-2-ar.webp"
+      },
+      "type": "phone",
+      "alt": {
+        "en": "Property map on a phone with the selected villa",
+        "ar": "خريطة العقارات على الهاتف مع الفيلا المختارة"
+      }
+    }
+  ]
+}

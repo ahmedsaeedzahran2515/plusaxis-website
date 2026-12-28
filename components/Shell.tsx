@@ -1,68 +1,66 @@
 import type { ReactNode } from "react";
-import { content, locales, type Locale, type PageKey } from "@/content";
+import { content, locales, type Locale } from "@/content";
 import { company } from "@/content/company";
-import { href, serviceKeys } from "@/lib/site";
-import { pageJsonLd, pageName } from "@/lib/seo";
+import type { StaticKey } from "@/content/types";
+import { contacts, href, serviceHref, serviceKeys } from "@/lib/site";
+import { trail, type PageInfo } from "@/lib/pages";
+import { pageJsonLd } from "@/lib/seo";
 import { Icon } from "./Icon";
 import { LangLink } from "./LangLink";
 import { Logo } from "./Logo";
 
-const nav = ["services", "process", "demos", "about"] as const;
+const nav: StaticKey[] = ["services", "work", "about", "blog"];
 
-export function Shell({ locale, page, children }: { locale: Locale; page: PageKey | null; children: ReactNode }) {
-  const t = content[locale], c = t.common;
+export function Shell({ locale, page, children }: { locale: Locale; page: PageInfo | null; children: ReactNode }) {
+  const t = content[locale], c = t.common, ways = contacts(c), wa = ways.find((w) => w.kind === "whatsapp");
   const other = locales.find((l) => l !== locale) as Locale;
-  const inServices = page !== null && page in t.services;
-  const links = nav.map((k) => <a key={k} href={href(locale, k)} aria-current={page === k ? "page" : inServices && k === "services" ? "true" : undefined}>{c.links[k]}</a>);
-  const contacts: { label: string; url: string }[] = [
-    ...(company.email ? [{ label: company.email, url: `mailto:${company.email}` }] : []),
-    ...(company.phone ? [{ label: company.phone, url: `tel:${company.phone.replace(/[^+\d]/g, "")}` }] : []),
-    ...(company.whatsapp ? [{ label: "WhatsApp", url: `https://wa.me/${company.whatsapp}` }] : []),
-    ...company.social,
-  ];
+  const section = page && (page.kind === "static" ? page.key : { service: "services", project: "work", article: "blog" }[page.kind]);
+  const links = nav.map((k) => <a key={k} href={href(locale, k)} aria-current={section === k ? (page?.kind === "static" ? "page" : "true") : undefined}>{c.links[k]}</a>);
+  const onContact = section === "contact";
   return (
     <>
       {page && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(pageJsonLd(locale, page)).replace(/</g, "\\u003c") }} />}
       <a className="skip" href="#main">{c.skip}</a>
       <header className="top"><div className="wrap">
-        <a className="logo" href={href(locale, "home")} aria-label={c.home}><Logo alt="" /></a>
+        <a className="logo" href={href(locale, "home")} aria-label={c.home}><Logo on="light" alt="" /></a>
         <nav className="nav" aria-label={c.mainNav}>{links}</nav>
         <div className="acts">
-          <LangLink to={other} href={href(other, page ?? "home")} label={t.otherLangName} />
-          <a className="btn" href={href(locale, "start")}>{c.start}</a>
+          <LangLink to={other} href={`/${other}${page?.path ?? ""}`} label={t.otherLangName} />
+          {wa && <a className="icon-btn" href={wa.url} aria-label={c.whatsapp}><Icon name="whatsapp" /></a>}
+          <a className="btn" href={href(locale, "contact")} aria-current={onContact ? "page" : undefined}>{c.quote}</a>
           <button type="button" className="menu-btn" popoverTarget="menu" aria-label={c.menu}><Icon name="menu" /></button>
         </div>
       </div></header>
-      <nav id="menu" popover="auto" className="menu" aria-label={c.menu}>{links}<a className="btn" href={href(locale, "start")}>{c.start}</a></nav>
+      <nav id="menu" popover="auto" className="menu" aria-label={c.menu}>{links}<a className="btn" href={href(locale, "contact")}>{c.quote}</a></nav>
       <main id="main" tabIndex={-1}>{children}</main>
-      <footer className="foot"><div className="wrap">
+      <footer className={onContact ? "foot dark" : "foot dark docked"}><div className="wrap">
         <div className="foot-in">
-          <div><p className="foot-line">{c.footerLine}</p>
-            {(contacts.length > 0 || company.location[locale]) && <ul aria-label={c.contact}>{company.location[locale] && <li>{company.location[locale]}</li>}{contacts.map((x) => <li key={x.url}><a href={x.url}><bdi>{x.label}</bdi></a></li>)}</ul>}
-          </div>
-          <nav aria-label={c.links.services}><ul>{serviceKeys.map((k) => <li key={k}><a href={href(locale, k)}>{t.services[k].name}</a></li>)}</ul></nav>
-          <nav aria-label={c.footerNav}><ul>{(["process", "demos", "about", "start", "privacy"] as const).map((k) => <li key={k}><a href={href(locale, k)}>{c.links[k]}</a></li>)}</ul></nav>
+          <div><div className="foot-logo"><Logo alt="" lazy /></div><p>{c.footerLine}</p></div>
+          <nav aria-labelledby="f-services"><h2 id="f-services">{c.links.services}</h2><ul>{serviceKeys.map((k) => <li key={k}><a href={serviceHref(locale, k)}>{t.services[k].name}</a></li>)}</ul></nav>
+          <nav aria-labelledby="f-site"><h2 id="f-site">{company.name}</h2><ul>{(["work", "about", "blog"] as const).map((k) => <li key={k}><a href={href(locale, k)}>{c.links[k]}</a></li>)}</ul></nav>
+          <div><h2>{c.contact}</h2><ul><li><a href={href(locale, "contact")}>{c.quote}</a></li>
+            {ways.map((w) => <li key={w.url}><a href={w.url}><bdi>{w.label}</bdi></a></li>)}{company.location[locale] && <li className="foot-place">{company.location[locale]}</li>}{company.social.map((s) => <li key={s.url}><a href={s.url} rel="me">{s.label}</a></li>)}</ul></div>
         </div>
-        <p className="foot-note">{c.illustrations}</p>
-        <div className="foot-logo"><Logo alt="" lazy /></div>
+        <div className="foot-end"><p>{c.note}</p><ul>{(["privacy", "terms"] as const).map((k) => <li key={k}><a href={href(locale, k)}>{c.links[k]}</a></li>)}</ul></div>
       </div></footer>
+      {!onContact && <div className="dock"><a className="btn" href={href(locale, "contact")}>{c.quote}</a>{wa && <a className="btn ghost" href={wa.url}><Icon name="whatsapp" />{c.whatsapp}</a>}</div>}
     </>
   );
 }
 
-export function Crumbs({ locale, page }: { locale: Locale; page: PageKey }) {
-  const t = content[locale];
-  const trail: PageKey[] = page in t.services ? ["home", "services"] : ["home"];
+export function Crumbs({ locale, page }: { locale: Locale; page: PageInfo }) {
   return (
-    <nav className="wrap crumbs" aria-label={t.common.breadcrumb}><ol>
-      {trail.map((p) => <li key={p}><a href={href(locale, p)}>{pageName(locale, p)}</a></li>)}<li aria-current="page">{pageName(locale, page)}</li>
+    <nav className="crumbs" aria-label={content[locale].common.breadcrumb}><ol>
+      {trail(locale, page).map((p) => <li key={p.path}><a href={`/${locale}${p.path}`}>{p.name}</a></li>)}<li aria-current="page">{page.name}</li>
     </ol></nav>
   );
 }
 
-export function Next({ locale, title, text, ground = "red" }: { locale: Locale; title: string; text: string; ground?: "red" | "tone" | "light" }) {
+/** The closing call to action, with every contact method that exists. */
+export function Cta({ locale, title }: { locale: Locale; title?: string }) {
+  const t = content[locale], ways = contacts(t.common);
   return (
-    <section className={`next ${ground}`}><div className="wrap"><div><h2>{title}</h2><p className={ground === "red" ? "" : "muted"}>{text}</p></div>
-      <a className={ground === "red" ? "btn ink" : "btn"} href={href(locale, "start")}>{content[locale].common.start}<Icon name="arrow" flip /></a></div></section>
+    <section className="cta red"><div className="wrap"><div><h2>{title ?? t.cta.title}</h2><p>{t.cta.text}</p></div>
+      <div className="cta-acts"><a className="btn ink" href={href(locale, "contact")}>{t.common.quote}<Icon name="arrow" flip /></a>{ways.map((w) => <a key={w.url} className="btn line" href={w.url}><Icon name={w.kind} /><bdi>{w.label}</bdi></a>)}</div></div></section>
   );
 }

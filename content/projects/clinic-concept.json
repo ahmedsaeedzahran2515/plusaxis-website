@@ -1,0 +1,109 @@
+{
+  "kind": "concept",
+  "order": 2,
+  "tint": "#d9ecee",
+  "services": [
+    "web",
+    "mobile",
+    "design"
+  ],
+  "tech": [
+    "Next.js",
+    "React Native",
+    "PostgreSQL"
+  ],
+  "title": {
+    "en": "Clinic booking and daily schedule",
+    "ar": "حجز مواعيد عيادة وجدول يومي"
+  },
+  "industry": {
+    "en": "Healthcare",
+    "ar": "الرعاية الصحية"
+  },
+  "summary": {
+    "en": "Patients choose a doctor and a free time without calling, and reception sees every doctor’s day on one screen.",
+    "ar": "يختار المراجع الطبيب والموعد المتاح دون مكالمة، ويرى الاستقبال جدول كل الأطباء في شاشة واحدة."
+  },
+  "challenge": {
+    "en": [
+      "Booking by phone keeps reception busy and leaves patients waiting to hear which times are free.",
+      "Inside the clinic, a late or unconfirmed visit affects the whole day, but paper and separate files do not show it early."
+    ],
+    "ar": [
+      "الحجز بالهاتف يشغل الاستقبال، ويجعل المراجع ينتظر حتى يعرف المواعيد المتاحة.",
+      "وداخل العيادة تؤثر زيارة متأخرة أو غير مؤكدة في اليوم كله، والورق والملفات المنفصلة لا تُظهر ذلك مبكرًا."
+    ]
+  },
+  "solution": {
+    "en": [
+      "The booking page shows only times that can really be booked. The patient picks a doctor, a day and a time, and the button repeats the choice before confirming.",
+      "Reception works from a day view with a column for each doctor. Unconfirmed visits have their own colour and appear in a list of calls to make."
+    ],
+    "ar": [
+      "تعرض صفحة الحجز المواعيد المتاحة فعلًا. يختار المراجع الطبيب واليوم والساعة، ويكرر الزر الاختيار قبل التأكيد.",
+      "ويعمل الاستقبال من جدول يومي فيه عمود لكل طبيب. للزيارات غير المؤكدة لون خاص، وتظهر في قائمة اتصالات اليوم."
+    ]
+  },
+  "features": {
+    "en": [
+      "Free times for each doctor",
+      "Reminder before the visit",
+      "Change or cancel from the phone",
+      "Day view for all doctors",
+      "Waiting room list"
+    ],
+    "ar": [
+      "المواعيد المتاحة لكل طبيب",
+      "تذكير قبل الموعد",
+      "تعديل أو إلغاء من الهاتف",
+      "جدول يومي لكل الأطباء",
+      "قائمة غرفة الانتظار"
+    ]
+  },
+  "images": [
+    {
+      "src": {
+        "en": "/work/clinic-concept/main-en.webp",
+        "ar": "/work/clinic-concept/main-ar.webp"
+      },
+      "type": "screen",
+      "alt": {
+        "en": "Booking page with four doctors and a list of free times",
+        "ar": "صفحة الحجز وفيها أربعة أطباء والمواعيد المتاحة"
+      }
+    },
+    {
+      "src": {
+        "en": "/work/clinic-concept/admin-en.webp",
+        "ar": "/work/clinic-concept/admin-ar.webp"
+      },
+      "type": "screen",
+      "alt": {
+        "en": "Reception day view with a column for each doctor",
+        "ar": "جدول الاستقبال اليومي وفيه عمود لكل طبيب"
+      }
+    },
+    {
+      "src": {
+        "en": "/work/clinic-concept/mobile-1-en.webp",
+        "ar": "/work/clinic-concept/mobile-1-ar.webp"
+      },
+      "type": "phone",
+      "alt": {
+        "en": "The patient’s next visit on a phone",
+        "ar": "موعد المراجع القادم على الهاتف"
+      }
+    },
+    {
+      "src": {
+        "en": "/work/clinic-concept/mobile-2-en.webp",
+        "ar": "/work/clinic-concept/mobile-2-ar.webp"
+      },
+      "type": "phone",
+      "alt": {
+        "en": "Choosing a time on a phone",
+        "ar": "اختيار الموعد على الهاتف"
+      }
+    }
+  ]
+}

@@ -3,22 +3,23 @@
   --ground: #111316; --deep: #0b0c0e; --surface: #1d2128; --raised: #272c35; --line: #30353f; --line-strong: #6b7280;
   --red: #e61e25; --red-hover: #c9161d; --red-dark: #9b1419;
   --paper: #f3f4f5; --white: #ffffff; --paper-line: #d3d7dd; --paper-edge: #aeb3bd;
+  --shade: #1113163d; --shade-line: #11131614; --soft: #f5f6f7; --mist: #eceef1;
   --on-dark: #ffffff; --on-dark-2: #a9aeb9; --on-light: #111316; --on-light-2: #555b66;
 
   --font-head: "Jakarta", "Alexandria", "Jakarta Fallback", system-ui, sans-serif;
   --font-body: "Inter Sub", "Plex Arabic", "Inter Fallback", system-ui, sans-serif;
 
   --t-tiny: 0.8125rem; --t-small: 0.9375rem; --t-body: 1.0625rem; --t-lead: clamp(1.0625rem, 0.95rem + 0.5vw, 1.25rem);
-  --t-h3: clamp(1.375rem, 1.2rem + 0.7vw, 1.75rem); --t-h2: clamp(2.125rem, 1.4rem + 3vw, 4rem); --t-h1: clamp(2.625rem, 1.5rem + 4.6vw, 5.5rem);
-  --t-say: clamp(1.375rem, 1rem + 1.7vw, 2.25rem);
-  --lh-body: 1.6; --lh-head: 1.06; --lh-title: 1.2; --track-head: -0.035em; --track-title: -0.02em;
+  --t-h3: clamp(1.1875rem, 1.12rem + 0.3vw, 1.375rem); --t-h2: clamp(1.75rem, 1.35rem + 1.6vw, 2.75rem); --t-h1: clamp(2.25rem, 1.6rem + 2.7vw, 3.875rem);
+  --t-say: clamp(1.25rem, 1.05rem + 0.9vw, 1.75rem);
+  --lh-body: 1.6; --lh-head: 1.12; --lh-title: 1.2; --track-head: -0.035em; --track-title: -0.02em;
 
   --s-1: 0.25rem; --s-2: 0.5rem; --s-3: 0.75rem; --s-4: 1rem; --s-5: 1.25rem; --s-6: 1.5rem; --s-7: 2rem; --s-8: 2.5rem; --s-9: 3rem; --s-10: 4rem;
-  --s-section: clamp(5rem, 3rem + 7vw, 9.5rem); --s-block: clamp(2.25rem, 1.5rem + 3vw, 4.25rem);
+  --s-section: clamp(3.5rem, 2.4rem + 4.2vw, 6.5rem); --s-block: clamp(1.75rem, 1.3rem + 1.6vw, 3rem);
   --gutter: max(1.25rem, calc((100vw - 80rem) / 2)); --header: 4.75rem; --measure: 62ch; --touch: 2.75rem;
 
   --r-s: 0.375rem; --r-m: 0.625rem; --r-l: 0.875rem; --r-xl: 1.375rem; --r-2xl: 1.75rem; --r-full: 999px;
   --axis: 4px; --node: 3.25rem; --focus: 3px;
   --fast: 180ms; --mid: 420ms; --slow: 900ms; --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
 }
-[lang="ar"] { --lh-body: 1.8; --lh-head: 1.28; --lh-title: 1.45; --track-head: 0; --track-title: 0; --t-h1: clamp(2.375rem, 1.4rem + 4vw, 4.75rem); --t-h2: clamp(1.9375rem, 1.3rem + 2.6vw, 3.5rem); --font-head: "Jakarta", "Alexandria", "Geeza Pro", "Noto Sans Arabic", Tahoma, "DejaVu Sans", sans-serif; --font-body: "Inter Sub", "Plex Arabic", "Geeza Pro", "Noto Sans Arabic", Tahoma, "DejaVu Sans", sans-serif; }
+[lang="ar"] { --lh-body: 1.8; --lh-head: 1.32; --lh-title: 1.45; --track-head: 0; --track-title: 0; --t-h1: clamp(2.0625rem, 1.55rem + 2.2vw, 3.375rem); --t-h2: clamp(1.625rem, 1.3rem + 1.3vw, 2.4375rem); --font-head: "Jakarta", "Alexandria", "Geeza Pro", "Noto Sans Arabic", Tahoma, "DejaVu Sans", sans-serif; --font-body: "Inter Sub", "Plex Arabic", "Geeza Pro", "Noto Sans Arabic", Tahoma, "DejaVu Sans", sans-serif; }

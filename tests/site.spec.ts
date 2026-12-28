@@ -2,9 +2,11 @@ import { readdirSync, readFileSync } from "node:fs";
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
 import { content, locales } from "../content/index";
-import { href, pageKeys } from "../lib/site";
+import { company } from "../content/company";
+import { allPages } from "../lib/pages";
+import { projects } from "../lib/projects";
 
-const all = locales.flatMap((l) => pageKeys.map((p) => ({ l, p, path: href(l, p) })));
+const all = locales.flatMap((l) => allPages(l).map((p) => ({ l, p, path: `/${l}${p.path}` })));
 const watch = (page: Page) => { const bad: string[] = []; page.on("console", (m) => { if (m.type() === "error") bad.push(m.text()); }); page.on("pageerror", (e) => bad.push(e.message)); return bad; };
 
 for (const { l, p, path } of all) {
@@ -13,7 +15,7 @@ for (const { l, p, path } of all) {
     await page.emulateMedia({ reducedMotion: "reduce" });
     expect((await page.goto(path))?.status()).toBe(200);
     await expect(page.locator("html")).toHaveAttribute("lang", l); await expect(page.locator("html")).toHaveAttribute("dir", content[l].dir);
-    await expect(page).toHaveTitle(content[l].meta[p].title); await expect(page.locator("h1")).toHaveCount(1);
+    await expect(page).toHaveTitle(p.title); await expect(page.locator("h1")).toHaveText(p.h1);
     expect(await page.locator('link[rel="canonical"]').getAttribute("href")).toMatch(new RegExp(`${path}$`));
     for (const other of [...locales, "x-default"]) await expect(page.locator(`link[rel="alternate"][hreflang="${other}"]`)).toHaveCount(1);
     const image = new URL((await page.locator('meta[property="og:image"]').getAttribute("content")) ?? "");
@@ -33,6 +35,7 @@ test("every internal link and anchor leads somewhere", async ({ page, request })
     await page.goto(path);
     for (const raw of await page.locator("a[href]").evaluateAll((a) => a.map((x) => (x as HTMLAnchorElement).getAttribute("href") ?? ""))) {
       const url = new URL(raw, page.url()); if (!url.protocol.startsWith("http")) continue;
+      if (url.protocol === "https:" && path.includes("/blog/")) continue; // sources quoted in articles
       expect(url.host, raw).toBe("localhost:8788");
       if (!seen.has(url.pathname)) seen.set(url.pathname, (await request.get(url.pathname)).status());
       expect(seen.get(url.pathname), raw).toBe(200);
@@ -41,10 +44,10 @@ test("every internal link and anchor leads somewhere", async ({ page, request })
   }
 });
 test("titles and descriptions are unique and a sensible length", () => {
-  for (const l of locales) { const m = Object.values(content[l].meta); expect(new Set(m.map((x) => x.title)).size).toBe(m.length); expect(new Set(m.map((x) => x.description)).size).toBe(m.length); m.forEach((x) => { expect(x.title.length, x.title).toBeLessThanOrEqual(70); expect(x.description.length, x.description).toBeLessThanOrEqual(170); }); }
+  for (const l of locales) { const m = allPages(l); expect(new Set(m.map((x) => x.h1)).size).toBe(m.length); expect(new Set(m.map((x) => x.title)).size).toBe(m.length); expect(new Set(m.map((x) => x.description)).size).toBe(m.length); m.forEach((x) => { expect(x.title.length, x.title).toBeLessThanOrEqual(70); expect(x.description.length, x.description).toBeLessThanOrEqual(170); }); }
 });
 test("both languages have the same shape, with no empty text", () => {
-  const shape = (v: unknown, at = ""): string[] => typeof v === "object" && v !== null ? Object.entries(v).flatMap(([k, x]) => shape(x, `${at}.${k}`)) : (expect(String(v).trim() || at.endsWith("steps.3.action") ? "ok" : `empty ${at}`).toBe("ok"), [at]);
+  const shape = (v: unknown, at = ""): string[] => typeof v === "object" && v !== null ? Object.entries(v).flatMap(([k, x]) => shape(x, `${at}.${k}`)) : (expect(String(v).trim() ? "ok" : `empty ${at}`).toBe("ok"), [at]);
   expect(shape(content.ar)).toEqual(shape(content.en));
 });
 test("root redirects by language and remembers the switch", async ({ browser }) => {
@@ -56,6 +59,23 @@ test("root redirects by language and remembers the switch", async ({ browser }) 
 test("missing pages answer 404 in the right language", async ({ page }) => {
   for (const l of locales) { expect((await page.goto(`/${l}/no-such-page`))?.status()).toBe(404); await expect(page.locator("h1")).toHaveText(content[l].notFound.title); }
   expect((await page.goto("/nothing"))?.status()).toBe(404);
+});
+test("old addresses move permanently", async ({ request }) => {
+  for (const l of locales) for (const [from, to] of [["demonstrations", "work"], ["start", "contact"], ["how-we-work", "about#process"]]) {
+    const r = await request.get(`/${l}/${from}`, { maxRedirects: 0 }); expect(r.status()).toBe(301); expect(r.headers().location).toBe(`/${l}/${to}`);
+  }
+});
+test("concepts are labelled wherever they appear, and only confirmed services are published", async ({ page, request }) => {
+  for (const l of locales) {
+    const concepts = projects.filter((p) => p.kind === "concept"), label = content[l].common.concept;
+    await page.goto(`/${l}/work`); await expect(page.getByText(label, { exact: true })).toHaveCount(concepts.length);
+    for (const p of concepts) { await page.goto(`/${l}/work/${p.slug}`); await expect(page.getByText(label, { exact: true }).first()).toBeVisible(); await expect(page.getByText(content[l].common.conceptNote)).toBeVisible(); }
+    await page.goto(`/${l}/services`); await expect(page.locator(".serv-art .concept")).toHaveCount(await page.locator(".serv-art").count());
+    if (!company.services.includes("store")) expect((await request.get(`/${l}/services/online-stores`)).status()).toBe(404);
+  }
+});
+test("contact details appear only when the company file has them", async ({ page }) => {
+  await page.goto("/en"); await expect(page.locator('a[href^="https://wa.me/"]').first()).toHaveCount(company.whatsapp ? 1 : 0); await expect(page.locator('a[href^="mailto:"]').first()).toHaveCount(company.email ? 1 : 0);
 });
 test("security headers, sitemap and robots", async ({ request }) => {
   const h = (await request.get("/en")).headers(); expect(h["x-content-type-options"]).toBe("nosniff"); expect(h["content-security-policy"]).toContain("frame-ancestors 'none'"); expect(h["strict-transport-security"]).toBeTruthy();

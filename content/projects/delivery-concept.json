@@ -1,0 +1,110 @@
+{
+  "kind": "concept",
+  "order": 4,
+  "tint": "#fbe6d8",
+  "services": [
+    "mobile",
+    "web",
+    "integration",
+    "design"
+  ],
+  "tech": [
+    "React Native",
+    "Node.js",
+    "PostgreSQL"
+  ],
+  "title": {
+    "en": "Delivery app with live dispatch",
+    "ar": "تطبيق توصيل مع توزيع مباشر للطلبات"
+  },
+  "industry": {
+    "en": "Delivery and logistics",
+    "ar": "التوصيل والخدمات اللوجستية"
+  },
+  "summary": {
+    "en": "A customer app, a courier app and a dispatch screen that share the same order status.",
+    "ar": "تطبيق للعميل وتطبيق للمندوب وشاشة توزيع، تعمل كلها على حالة طلب واحدة."
+  },
+  "challenge": {
+    "en": [
+      "Customers call to ask where the order is, and the office calls the courier to find out. Every call delays the next delivery.",
+      "When several orders arrive together, choosing the right courier depends on one employee’s memory."
+    ],
+    "ar": [
+      "يتصل العميل ليسأل عن طلبه، ثم يتصل المكتب بالمندوب ليعرف. وكل مكالمة تؤخر التوصيلة التالية.",
+      "وحين تصل طلبات كثيرة معًا، يعتمد اختيار المندوب المناسب على ذاكرة موظف واحد."
+    ]
+  },
+  "solution": {
+    "en": [
+      "The dispatch screen lists orders by the time left and suggests the nearest free courier. One button sends the order.",
+      "The courier sees one instruction at a time in large type. The customer sees the arrival time first, then the map."
+    ],
+    "ar": [
+      "ترتب شاشة التوزيع الطلبات حسب الوقت المتبقي، وتقترح أقرب مندوب متاح، ويُرسل الطلب بضغطة واحدة.",
+      "ويرى المندوب تعليمة واحدة في كل مرة بخط كبير. أما العميل فيرى وقت الوصول أولًا ثم الخريطة."
+    ]
+  },
+  "features": {
+    "en": [
+      "Live map of couriers",
+      "Nearest courier suggestion",
+      "Arrival time for the customer",
+      "Cash collection record",
+      "Weekly report on delays"
+    ],
+    "ar": [
+      "خريطة مباشرة للمناديب",
+      "اقتراح أقرب مندوب",
+      "وقت الوصول للعميل",
+      "تسجيل المبالغ المحصّلة",
+      "تقرير أسبوعي بأسباب التأخير"
+    ]
+  },
+  "images": [
+    {
+      "src": {
+        "en": "/work/delivery-concept/main-en.webp",
+        "ar": "/work/delivery-concept/main-ar.webp"
+      },
+      "type": "screen",
+      "alt": {
+        "en": "Dispatch screen with waiting orders and a courier map",
+        "ar": "شاشة التوزيع وفيها الطلبات المنتظرة وخريطة المناديب"
+      }
+    },
+    {
+      "src": {
+        "en": "/work/delivery-concept/admin-en.webp",
+        "ar": "/work/delivery-concept/admin-ar.webp"
+      },
+      "type": "screen",
+      "alt": {
+        "en": "Weekly report with orders by day and causes of delay",
+        "ar": "تقرير أسبوعي بعدد الطلبات وأسباب التأخير"
+      }
+    },
+    {
+      "src": {
+        "en": "/work/delivery-concept/mobile-1-en.webp",
+        "ar": "/work/delivery-concept/mobile-1-ar.webp"
+      },
+      "type": "phone",
+      "alt": {
+        "en": "Customer app showing arrival in 8 minutes",
+        "ar": "تطبيق العميل يعرض الوصول خلال 8 دقائق"
+      }
+    },
+    {
+      "src": {
+        "en": "/work/delivery-concept/mobile-2-en.webp",
+        "ar": "/work/delivery-concept/mobile-2-ar.webp"
+      },
+      "type": "phone",
+      "alt": {
+        "en": "Courier app with directions and delivery details",
+        "ar": "تطبيق المندوب وفيه الاتجاهات وتفاصيل التسليم"
+      }
+    }
+  ]
+}

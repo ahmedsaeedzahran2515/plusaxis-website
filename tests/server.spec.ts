@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 import { chooseLocale } from "../functions/index";
 import { onRequestGet, onRequestPost, type Env } from "../functions/api/brief";
 
-const good = { type: "web", needs: ["admin", "nonsense"], about: "One stock list for three branches.", timing: "soon", name: "Maya", email: "maya@example.com", company: "" };
+const good = { type: "web", needs: ["admin", "nonsense"], about: "One stock list for three branches.", timing: "soon", name: "Maya", email: "maya@example.com", phone: "+20 100", company: "" };
 const store = () => { const m = new Map<string, string>(); return { m, get: async (k: string) => m.get(k) ?? null, put: async (k: string, v: string) => void m.set(k, v) }; };
 const full = (): Env => ({ RESEND_API_KEY: "k", BRIEF_TO: "a@b.co", BRIEF_FROM: "c@d.co", RATE_SALT: "s", BRIEF_LIMIT: store() });
 const post = (body: unknown, env: Env, headers: Record<string, string> = {}) =>
@@ -38,7 +38,7 @@ test("honeypot, delivery and rate limit", async () => {
   expect((await post({ ...good, website: "spam" }, env)).status).toBe(400); expect(sent).toHaveLength(0);
   for (let i = 0; i < 5; i++) expect((await post({ ...good, name: "Maya\r\nBcc: x@y.z" }, env)).status).toBe(200);
   expect((await post(good, env)).status).toBe(429); expect(sent).toHaveLength(5);
-  expect(String(sent[0]?.subject)).not.toContain("\n"); expect(sent[0]?.reply_to).toBe("maya@example.com");
+  expect(String(sent[0]?.subject)).not.toContain("\n"); expect(String(sent[0]?.text)).toContain("Phone: +20 100"); expect(sent[0]?.reply_to).toBe("maya@example.com");
   expect([...(env.BRIEF_LIMIT as ReturnType<typeof store>).m.keys()].join()).not.toContain("1.2.3.4");
 });
 test("a failed delivery is reported as failed", async () => {

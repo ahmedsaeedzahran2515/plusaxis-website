@@ -15,7 +15,7 @@ for (const page of pages) {
     if (/\bsrc=/.test(attrs) || /application\/(ld\+)?json/.test(attrs)) continue;
     hashes.add(`'sha256-${createHash("sha256").update(code).digest("base64")}'`);
   }
-  const start = /^(en|ar)\/start\.html$/.test(page) ? ` ${TURNSTILE}` : "";
+  const start = /^(en|ar)\/contact\.html$/.test(page) ? ` ${TURNSTILE}` : "";
   const policy = [
     "default-src 'self'", `script-src 'self' ${[...hashes].join(" ")}${start}`, "style-src 'self' 'unsafe-inline'", "img-src 'self' data:", "font-src 'self'",
     "connect-src 'self'", start ? `frame-src${start}` : "frame-src 'none'", "object-src 'none'", "base-uri 'self'", "form-action 'self'",
@@ -40,6 +40,9 @@ writeFileSync(join(out, "_headers"), `/*
   Cache-Control: public, max-age=2592000
 
 /brand/*
+  Cache-Control: public, max-age=604800
+
+/work/*
   Cache-Control: public, max-age=604800
 `);
 writeFileSync(join(out, "_routes.json"), JSON.stringify({ version: 1, include: ["/", "/api/*"], exclude: [] }));

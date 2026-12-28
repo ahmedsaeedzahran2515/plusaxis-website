@@ -1,28 +1,24 @@
-import { ServiceArt } from "@/components/Art";
-import { Crumbs, Next } from "@/components/Shell";
+import { Icon } from "@/components/Icon";
+import { ConceptTag, Screen, tint } from "@/components/Parts";
+import { Crumbs, Cta } from "@/components/Shell";
 import { definePage } from "@/lib/page";
-import { href, serviceKeys } from "@/lib/site";
-import "@/styles/art.css";
+import { coverFor } from "@/lib/projects";
+import { serviceHref, serviceKeys } from "@/lib/site";
 import "@/styles/pages.css";
 
-const { generateMetadata, Page } = definePage("services", (t, locale) => {
-  const p = t.servicesPage;
+const { generateMetadata, Page } = definePage("services", (t, locale, page) => {
+  const s = t.servicesPage;
   return (
     <>
-      <section className="light over"><Crumbs locale={locale} page="services" />
-        <div className="wrap over-in"><h1>{p.h1}</h1><p className="lead">{p.lead}</p></div>
-        <div className="wrap match"><div><h2>{p.matchTitle}</h2><p className="muted">{p.matchLead}</p></div>
-          <ul>{p.matches.map((m) => <li key={m.say}><p className="match-say">{m.say}</p><div><p className="muted">{m.why}</p><a className="link" href={href(locale, m.service)}>{t.services[m.service].name}</a></div></li>)}</ul></div>
-      </section>
-      <section className="strata" aria-label={t.common.links.services}>
-        {serviceKeys.map((k) => (
-          <article key={k} className={`stratum ${k} ${k === "design" ? "light" : k === "mobile" ? "tone" : "dark"}`}><div className="wrap">
-            <div><h2>{t.services[k].name}</h2><p className="lead">{t.services[k].lead}</p><a className="btn" href={href(locale, k)} aria-label={`${p.open}: ${t.services[k].name}`}>{p.open}</a></div>
-            <div className="stratum-art"><ServiceArt of={k} t={t.home.art} d={t.home.demo} /></div>
-          </div></article>))}
-      </section>
-      <section className="section tone"><div className="wrap together"><h2>{p.togetherTitle}</h2><p>{p.together}</p></div></section>
-      <Next locale={locale} title={t.home.startTitle} text={t.home.startLead} />
+      <section className="intro"><div className="wrap"><Crumbs locale={locale} page={page} /><h1>{s.h1}</h1><p className="lead">{s.lead}</p></div></section>
+      <section className="section tight"><div className="wrap serv-list">{serviceKeys.map((k) => { const x = t.services[k], c = coverFor(k, locale); return (
+        <article key={k}><div><h2><a href={serviceHref(locale, k)}>{x.name}</a></h2><p className="muted">{x.card}</p>
+          <ul className="ticks">{x.includes.slice(0, 4).map((i) => <li key={i.name}><Icon name="check" />{i.name}</li>)}</ul>
+          <a className="btn ghost" href={serviceHref(locale, k)} aria-label={`${t.common.details}: ${x.name}`}>{t.common.details}<Icon name="arrow" flip /></a></div>
+          {c && <div className={`serv-art ${c.shots[0]?.type}`} style={tint(c.project)}>{c.shots.map((s) => <Screen key={s.src} shot={s} sizes="(max-width: 960px) 92vw, 520px" />)}<ConceptTag project={c.project} locale={locale} /></div>}</article>); })}</div></section>
+      <section className="section soft"><div className="wrap split"><h2>{s.chooseTitle}</h2>
+        <ul className="choose-list">{s.choose.filter((c) => serviceKeys.includes(c.service)).map((c) => <li key={c.say}><h3>{c.say}</h3><p>{c.why}</p><a className="link" href={serviceHref(locale, c.service)}>{t.services[c.service].name}</a></li>)}</ul></div></section>
+      <Cta locale={locale} />
     </>
   );
 });

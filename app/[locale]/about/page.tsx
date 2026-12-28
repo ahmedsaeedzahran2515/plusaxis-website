@@ -1,19 +1,23 @@
-import { Logo } from "@/components/Logo";
-import { Crumbs, Next } from "@/components/Shell";
+import { Icon } from "@/components/Icon";
+import { Crumbs, Cta } from "@/components/Shell";
+import { company } from "@/content/company";
 import { definePage } from "@/lib/page";
 import "@/styles/pages.css";
 
-const { generateMetadata, Page } = definePage("about", (t, locale) => {
-  const a = t.about;
+const { generateMetadata, Page } = definePage("about", (t, locale, page) => {
+  const a = t.about, facts = [[a.founded, company.founded], [a.location, company.location[locale]]].filter(([, v]) => v);
   return (
     <>
-      <section className="light"><Crumbs locale={locale} page="about" /><div className="wrap a-hero"><h1>{a.h1}</h1><p className="lead">{a.lead}</p></div></section>
-      <section className="section light joined"><div className="wrap beliefs">{a.beliefs.map((b) => <article key={b.title}><h2>{b.title}</h2><p className="muted">{b.text}</p></article>)}</div></section>
-      <section className="section dark"><div className="wrap"><div className="head"><h2>{a.decideTitle}</h2><p className="lead">{a.decideLead}</p></div>
-        <ol className="sieve">{a.decide.map((d) => <li key={d.q}><h3>{d.q}</h3><p className="muted">{d.a}</p></li>)}</ol></div></section>
-      <section className="section red"><div className="wrap wont"><h2>{a.wontTitle}</h2><ul>{a.wont.map((w) => <li key={w}>{w}</li>)}</ul></div></section>
-      <section className="section dark"><div className="wrap named"><div className="named-logo"><Logo lazy /></div><div><h2>{a.nameTitle}</h2><p className="lead">{a.nameText}</p></div></div></section>
-      <Next locale={locale} title={a.nextTitle} text={a.nextText} ground="tone" />
+      <section className="intro"><div className="wrap"><Crumbs locale={locale} page={page} /><h1>{a.h1}</h1><p className="lead">{a.lead}</p></div></section>
+      <section className="section tight"><div className="wrap split"><h2>{a.whoTitle}</h2><div className="who-text">{a.who.map((x) => <p key={x}>{x}</p>)}{facts.length > 0 && <dl className="facts">{facts.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>}</div></div></section>
+      <section className="section dark"><div className="wrap aims"><div><h2>{a.visionTitle}</h2><p>{a.vision}</p></div><div><h2>{a.missionTitle}</h2><p>{a.mission}</p></div></div></section>
+      <section className="section"><div className="wrap split"><h2>{a.valuesTitle}</h2><dl className="values">{a.values.map((x) => <div key={x.name}><dt>{x.name}</dt><dd>{x.text}</dd></div>)}</dl></div></section>
+      <section className="section soft" id="process"><div className="wrap"><div className="head"><h2>{a.processTitle}</h2><p className="lead">{a.processLead}</p></div>
+        <ol className="stages">{a.stages.map((s) => <li key={s.name}><div><h3>{s.name}</h3><p>{s.text}</p></div>
+          <div><h4>{a.get}</h4><ul className="ticks">{s.get.map((x) => <li key={x}><Icon name="check" />{x}</li>)}</ul></div><div><h4>{a.need}</h4><ul className="dots">{s.need.map((x) => <li key={x}>{x}</li>)}</ul></div></li>)}</ol></div></section>
+      <section className="section"><div className="wrap"><h2>{a.changeTitle}</h2><dl className="values one">{a.change.map((x) => <div key={x.q}><dt>{x.q}</dt><dd>{x.a}</dd></div>)}</dl></div></section>
+      {company.team.length > 0 && <section className="section soft"><div className="wrap"><h2>{a.teamTitle}</h2><ul className="plain-3 after">{company.team.map((p) => <li key={p.name.en}><h3>{p.name[locale]}</h3><p className="muted">{p.role[locale]}</p></li>)}</ul></div></section>}
+      <Cta locale={locale} />
     </>
   );
 });
