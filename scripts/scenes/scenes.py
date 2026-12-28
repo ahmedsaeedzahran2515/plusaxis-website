@@ -140,8 +140,8 @@ def still(out, name, size=(1600, 1000), samples=36):
 if __name__ == "__main__":
     what, lang, out = sys.argv[1], sys.argv[2], sys.argv[3]; os.makedirs(out, exist_ok=True); part = [int(x) for x in sys.argv[4].split("/")] if len(sys.argv) > 4 else None
     pick = lambda n: [i for i in range(n) if i % part[1] == part[0]] if part else None
-    if what == "wide": open_wide(lang, out, 48, pick(48))
-    elif what == "tall": open_tall(lang, out, 36, pick(36))
+    if what == "wide": open_wide(lang, out, 95, pick(95))
+    elif what == "tall": open_tall(lang, out, 71, pick(71))
     elif what in TINT: cover(lang, out, what)
     elif what in ("web", "mobile", "integration", "design"): service(lang, out, what)
     elif what == "test":

@@ -57,7 +57,10 @@ export const projects: Project[] = (await Promise.all(readdirSync(folder).filter
   .sort((a, b) => Number(a.kind === "concept") - Number(b.kind === "concept") || a.order - b.order);
 export const hasClientWork = projects.some((p) => p.kind === "client");
 /** Projects whose page has an interactive example. */
-export const hasTrial = (p: Project) => ["store-concept", "clinic-concept", "restaurant-concept"].includes(p.slug);
+export const trialKinds = ["store", "clinic", "restaurant", "property", "finance"] as const;
+export type TrialKind = (typeof trialKinds)[number];
+export const trialOf = (p: Project) => p.slug.replace("-concept", "") as TrialKind;
+export const hasTrial = (p: Project) => p.kind === "concept" && trialKinds.includes(trialOf(p));
 export const projectFor = (service: ServiceKey) => projects.filter((p) => p.services.includes(service));
 
 /** The picture that stands for a service. Services without their own use a project cover. */

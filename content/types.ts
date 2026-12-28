@@ -111,6 +111,8 @@ export interface Planner {
 }
 /** Texts of the interactive examples on project pages. */
 export interface Trials {
+  search: { lead: string; filters: string; results: string; budget: string; upTo: string; million: string; rooms: string; any: string; more: [string, string]; homes: { name: string; area: string }[]; room: string; found: string; none: string; clear: string; map: string };
+  money: { lead: string; owner: string; team: string; bank: string; collect: string; currency: string; client: string; sum: string; state: string; clients: [string, string, string, string]; states: { paid: string; due: string; late: string }; pay: string; undo: string; all: string };
   title: string; tag: string; note: string;
   booking: { lead: string; patient: string; desk: string; doctors: [string, string, string]; doctor: string; time: string; confirm: string; booked: string; reminder: string; change: string; free: string; taken: string; you: string; hour: string; state: string };
   kitchen: { lead: string; guest: string; screen: string; dishes: [string, string, string]; pick: string; order: string; columns: [string, string, string, string]; next: [string, string, string, string]; status: [string, string, string, string, string]; again: string; yours: string; empty: string };

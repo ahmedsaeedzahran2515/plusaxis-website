@@ -9,6 +9,6 @@ for (const f of readdirSync(from).filter((x) => x.endsWith(".png"))) {
   await two(`${from}/${f}`, slug && existsSync(`${root}public/work/${slug}-concept`) ? `${root}public/work/${slug}-concept/cover-${l}` : `${root}public/renders/${name}`);
 }
 for (const d of readdirSync(from).filter((x) => /^(wide|tall)-(en|ar)$/.test(x))) {
-  mkdirSync(`${root}public/reel/${d}`, { recursive: true });
-  await Promise.all(readdirSync(`${from}/${d}`).map((f) => sharp(`${from}/${d}/${f}`).webp({ quality: 72 }).toFile(`${root}public/reel/${d}/${f.replace("png", "webp")}`)));
+  mkdirSync(`${root}public/hero/${d}`, { recursive: true });
+  await Promise.all(readdirSync(`${from}/${d}`).map((f) => sharp(`${from}/${d}/${f}`).webp({ quality: 72 }).toFile(`${root}public/hero/${d}/${f.replace("png", "webp")}`)));
 }

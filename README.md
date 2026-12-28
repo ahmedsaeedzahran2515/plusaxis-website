@@ -68,7 +68,7 @@ Add two files with the same name to `content/articles`: `<name>.en.md` and `<nam
 `components/Motion.tsx` holds all scroll movement. Add `data-reveal` to an element to make it appear once, or `data-p="view"` to give it `--p`, its progress from 0 to 1, for use in the styles. The page always scrolls at its natural speed. Visitors who prefer less motion, or have no JavaScript, get the full page without it.
 
 ## 3D pictures
-The pictures in `public/renders`, `public/reel` and the project covers were made with Blender from `scripts/scenes/scenes.py`. To redraw one:
+The pictures in `public/renders`, `public/hero` and the project covers were made with Blender from `scripts/scenes/scenes.py`. To redraw one:
 
 ```sh
 pip install bpy                                    # Python 3.13

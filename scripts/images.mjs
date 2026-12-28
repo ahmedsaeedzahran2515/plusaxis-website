@@ -35,7 +35,7 @@ for (const locale of locales) {
   mkdirSync(`${root}public/og/${locale}`, { recursive: true });
   for (const p of allPages(locale)) {
     const project = p.kind === "project" ? p.project : null, own = project && (project.cover[locale] ?? project.images[locale][0]).src;
-    const pic = own ?? (p.kind === "article" ? p.article.image : p.kind === "service" ? pictureFor(p.key, locale, "").src : { home: `/reel/wide-${locale}/47.webp`, services: `/renders/web-${locale}.webp`, work: `/work/warehouse-concept/cover-${locale}.webp`, plan: "/renders/plan.webp", blog: "/renders/questions.webp", about: "/renders/about.webp", contact: `/renders/mobile-${locale}.webp` }[p.id]);
+    const pic = own ?? (p.kind === "article" ? p.article.image : p.kind === "service" ? pictureFor(p.key, locale, "").src : { home: `/hero/wide-${locale}/94.webp`, services: `/renders/web-${locale}.webp`, work: `/work/warehouse-concept/cover-${locale}.webp`, plan: "/renders/plan.webp", blog: "/renders/questions.webp", about: "/renders/about.webp", contact: `/renders/mobile-${locale}.webp` }[p.id]);
     const shot = pic && `data:image/png;base64,${(await sharp(`${root}public${pic}`).resize(900).png().toBuffer()).toString("base64")}`;
     const size = (shot ? [52, 45, 39] : [72, 62, 54])[p.h1.length > 58 ? 2 : p.h1.length > 34 ? 1 : 0], dir = content[locale].dir;
     await page.setContent(`<html dir="${dir}" lang="${locale}"><style>${font("J", "jakarta", "U+0-2FF,U+2000-206F")}${font("A", "alexandria", "U+600-6FF")}

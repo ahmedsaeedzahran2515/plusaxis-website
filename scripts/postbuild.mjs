@@ -45,7 +45,7 @@ writeFileSync(join(out, "_headers"), `/*
 /work/*
   Cache-Control: public, max-age=604800
 
-/reel/*
+/hero/*
   Cache-Control: public, max-age=604800
 
 /renders/*
