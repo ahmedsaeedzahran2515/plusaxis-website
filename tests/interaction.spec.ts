@@ -1,6 +1,8 @@
 import { expect, test } from "@playwright/test";
 import { content, locales } from "../content/index";
+import { articles } from "../lib/articles";
 import { projectFor, projects } from "../lib/projects";
+import { serviceKeys } from "../lib/site";
 
 for (const l of locales) {
   const t = content[l], f = t.contactPage.form;
@@ -52,4 +54,27 @@ for (const l of locales) test(`${l}: gallery, sequence and stages follow the scr
 });
 test("with reduced motion everything is visible and nothing is pinned", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" }); await page.goto("/ar"); await expect(page.locator("html")).not.toHaveClass(/moving/); await expect(page.locator(".b-live")).toBeVisible(); expect(await page.locator(".rail-pin").evaluate((e) => getComputedStyle(e).position)).toBe("static");
+});
+for (const l of locales) test(`${l}: the live demo runs an order from phone to delivery`, async ({ page }) => {
+  const d = content[l].stories.demo; await page.goto(`/${l}`); const demo = page.locator(".demo");
+  await demo.getByRole("button", { name: d.more }).click(); await demo.getByRole("button", { name: d.order }).click();
+  await expect(demo.locator(".demo-board dd").first()).toHaveText("10"); await expect(demo.locator(".demo-phone")).toContainText(d.phone[0]); await expect(demo.locator(".demo-log li")).toHaveCount(3);
+  for (const [i, x] of d.next.entries()) { await demo.getByRole("button", { name: x }).click(); await expect(demo.locator(".demo-phone")).toContainText(d.phone[i + 1]!); }
+  await expect(demo.locator(".demo-log li")).toHaveCount(d.log.length); await demo.getByRole("button", { name: d.again }).click(); await expect(demo.locator(".demo-board dd").first()).toHaveText("12");
+});
+test("services menu opens, lists every service and closes with Escape", async ({ page }) => {
+  await page.goto("/ar"); await page.locator(".more-btn").click(); const menu = page.locator("#services-menu"); await expect(menu).toBeVisible(); await expect(menu.getByRole("link")).toHaveCount(serviceKeys.length); await page.keyboard.press("Escape"); await expect(menu).toBeHidden();
+});
+test("the brief starts from the service or project the visitor came from", async ({ page }) => {
+  await page.goto("/en/services/mobile-apps"); await page.locator(".intro .btn").click(); await expect(page).toHaveURL(/contact\?type=mobile/); await expect(page.locator("#type-mobile")).toBeChecked();
+  await page.goto("/ar/contact?like=store-concept"); await expect(page.locator("#about")).toHaveValue(new RegExp(projects.find((p) => p.slug === "store-concept")!.title.ar));
+  await page.goto("/ar/contact?like=__proto__&type=nothing"); await expect(page.locator("#about")).toHaveValue(""); await expect(page.locator(".chips input:checked")).toHaveCount(0);
+});
+test("article contents lead to their headings and each language has a feed", async ({ page, request }) => {
+  await page.goto("/en/blog/write-a-project-brief"); const links = page.locator(".toc a"); expect(await links.count()).toBe(await page.locator(".prose h2").count()); await links.nth(2).click(); await expect(page.locator(".prose h2").nth(2)).toBeInViewport();
+  for (const l of locales) { const r = await request.get(`/${l}/feed.xml`); expect(r.ok()).toBe(true); expect(((await r.text()).match(/<item>/g) ?? []).length).toBe(articles[l].length); }
+});
+test("buttons on a low phone stay clear of the opening picture", async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 640 });
+  for (const l of locales) { await page.goto(`/${l}`); await page.waitForTimeout(300); const [b, a] = await page.evaluate(() => [document.querySelector(".reel .acts-row")!.getBoundingClientRect().bottom, document.querySelector(".reel-art")!.getBoundingClientRect()] as const).then(([x, y]) => [x, y.top + y.height * 0.2]); expect(b).toBeLessThanOrEqual(a!); }
 });

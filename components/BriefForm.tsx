@@ -9,8 +9,8 @@ declare global { interface Window { turnstile?: { render(el: HTMLElement, o: { s
 type Status = "idle" | "sending" | "sent" | "copied" | "copyFailed" | "notSent" | "tooMany" | "invalid";
 const empty: Brief = { type: "", needs: [], about: "", timing: "", name: "", email: "", phone: "", company: "" };
 
-interface Props { t: FormText; lang: string; comma: string; services: { key: TypeKey; name: string }[]; whatsapp: string; mailbox: string }
-export function BriefForm({ t, lang, comma, services, whatsapp, mailbox }: Props) {
+interface Props { t: FormText; lang: string; comma: string; services: { key: TypeKey; name: string }[]; whatsapp: string; mailbox: string; likes: Record<string, { type: TypeKey; text: string }> }
+export function BriefForm({ t, lang, comma, services, whatsapp, mailbox, likes }: Props) {
   const [b, setB] = useState(empty);
   const [errors, setErrors] = useState<ErrorField[]>([]);
   const [status, setStatus] = useState<Status>("idle");
@@ -18,6 +18,10 @@ export function BriefForm({ t, lang, comma, services, whatsapp, mailbox }: Props
   const token = useRef(""), trap = useRef<HTMLInputElement>(null), box = useRef<HTMLDivElement>(null), summary = useRef<HTMLDivElement>(null);
   const set = (part: Partial<Brief>) => { setB((x) => ({ ...x, ...part })); setErrors((e) => e.filter((k) => !(k in part))); setStatus("idle"); };
 
+  useEffect(() => { // Start from the service or project the visitor came from.
+    const q = new URLSearchParams(location.search), from = q.get("like") ?? "", like = Object.hasOwn(likes, from) ? likes[from] : undefined, type = like?.type ?? services.find((x) => x.key === q.get("type"))?.key;
+    if (type) setB((x) => ({ ...x, type, about: like?.text ?? x.about }));
+  }, [likes, services]);
   useEffect(() => { // Offer to send only when the server says it can deliver.
     fetch("/api/brief").then((r) => (r.ok ? r.json() : null)).then((s) => { if (s && s.ready === true) setServer({ ready: true, siteKey: typeof s.siteKey === "string" ? s.siteKey : null }); }).catch(() => undefined);
   }, []);

@@ -45,7 +45,7 @@ export const en: Content = {
   services: servicesEn,
   workPage: { h1: "Our work in web and mobile", lead: "Each project page explains the challenge, the solution, the features and the technology.", leadConcepts: "These are concept projects we designed for different kinds of business. They were not made for clients. Open one to see its full screens and how we solved the problem.", filter: "Filter by service", all: "All", count: "Results:" },
   projectPage: { challenge: "The challenge", solution: "The solution", features: "Main features", tech: "Technology", result: "The result", screens: "Project screens", client: "Client", industry: "Industry", services: "Services", visit: "Visit the project", next: "Next project", like: "Need something similar?" },
-  blogPage: { h1: "Software articles for business owners", lead: "Practical answers before you start a project or sign a contract.", published: "Published", minutes: "Reading time:", more: "More articles", related: "Related service", relatedText: "See what it includes and how we start." },
+  blogPage: { h1: "Software articles for business owners", lead: "Practical answers before you start a project or sign a contract.", published: "Published", minutes: "Reading time:", more: "More articles", related: "Related service", relatedText: "See what it includes and how we start.", contents: "In this article", feed: "PlusAxis articles" },
   about: {
     h1: "A software company that works with business owners", lead: "We design, develop and launch websites, platforms and apps, and connect them to the systems your company already uses.",
     whoTitle: "Who we are", who: ["PlusAxis is a software company for businesses that want to move part of their work to a clear website, app or system. We work in English and Arabic.", "Design and development sit in one team. You talk to the people doing the work, and at each stage you know what is finished and what is waiting for your decision."],
@@ -67,7 +67,7 @@ export const en: Content = {
     h1: "Request a quote", lead: "Answer five short questions about your project. You do not need technical terms, and rough figures are fine.",
     nextTitle: "What happens next?", next: [{ name: "We review it", text: "We read the details and prepare our questions." }, { name: "We talk", text: "By call or message, whichever suits you." }, { name: "You get the quote", text: "A written scope, a price and a schedule." }], waysTitle: "Or contact us directly",
     form: {
-      type: "What do you need?", unsure: "I am not sure",
+      type: "What do you need?", unsure: "I am not sure", like: "We want something similar to:",
       needs: "Does it need any of these?", needsHint: "Choose all that apply, or skip this question.", needsList: { admin: "Admin area", payments: "Online payments", notifications: "Notifications", bilingual: "Arabic and English", reports: "Reports", existing: "Connection to a current system" },
       about: "Describe the project or problem", aboutHint: "Two or three sentences are enough.", aboutPlaceholder: "For example: we have three branches and want one system for orders and stock.",
       timing: "When would you like to start?", timings: { soon: "As soon as possible", quarter: "Within three months", later: "After three months", exploring: "Only exploring" },

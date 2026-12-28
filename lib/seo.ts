@@ -21,7 +21,7 @@ export function pageMetadata(locale: Locale, page: PageInfo): Metadata {
   const shared = { siteName: company.name, title, description, url, images: [image], locale: ogLocale[locale], alternateLocale: locales.filter((l) => l !== locale).map((l) => ogLocale[l]) };
   return {
     metadataBase: new URL(siteUrl), title, description, applicationName: company.name,
-    alternates: { canonical: url, languages: languageAlternates(page.path) },
+    alternates: { canonical: url, languages: languageAlternates(page.path), ...(page.kind === "article" || page.id === "blog" ? { types: { "application/rss+xml": [{ url: absolute(`/${locale}/feed.xml`), title: content[locale].blogPage.feed }] } } : {}) },
     robots: isIndexable
       ? { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 } }
       : { index: false, follow: false },

@@ -3,7 +3,7 @@
   --ground: #111316; --deep: #0b0c0e; --surface: #1d2128; --raised: #272c35; --line: #30353f; --line-strong: #6b7280;
   --red: #e61e25; --red-hover: #c9161d; --red-dark: #9b1419;
   --paper: #f3f4f5; --white: #ffffff; --paper-line: #d3d7dd; --paper-edge: #aeb3bd;
-  --shade: #1113163d; --shade-line: #11131614; --soft: #f5f6f7; --render: #dfe2e8; --note: #ffe9a8; --ok: #15795a; --void: #000000; --faint: #70757f; --glass: #ffffff1f; --mist: #eceef1;
+  --shade: #1113163d; --shade-line: #11131614; --soft: #f5f6f7; --render: #dfe2e8; --note: #ffe9a8; --ok: #15795a; --ok-light: #dff2ea; --warm: #fdeccd; --cool: #dfe8fb; --peach: #f6ddd2; --void: #000000; --faint: #70757f; --glass: #ffffff1f; --mist: #eceef1;
   --on-dark: #ffffff; --on-dark-2: #b3b8c2; --on-light: #111316; --on-light-2: #555b66;
 
   --font-head: "Jakarta", "Alexandria", "Jakarta Fallback", system-ui, sans-serif;
@@ -16,7 +16,7 @@
 
   --s-1: 0.25rem; --s-2: 0.5rem; --s-3: 0.75rem; --s-4: 1rem; --s-5: 1.25rem; --s-6: 1.5rem; --s-7: 2rem; --s-8: 2.5rem; --s-9: 3rem; --s-10: 4rem;
   --s-section: clamp(3.5rem, 2.4rem + 4.2vw, 6.5rem); --s-block: clamp(1.75rem, 1.3rem + 1.6vw, 3rem);
-  --gutter: max(1.25rem, calc((100vw - 80rem) / 2)); --header: 4.75rem; --measure: 62ch; --touch: 2.75rem;
+  --page: clamp(80rem, 76vw, 94rem); --gutter: max(1.25rem, calc((100vw - var(--page)) / 2)); --header: 4.75rem; --measure: 62ch; --touch: 2.75rem;
 
   --r-s: 0.375rem; --r-m: 0.625rem; --r-l: 0.875rem; --r-xl: 1.375rem; --r-2xl: 1.75rem; --r-full: 999px;
   --axis: 4px; --node: 3.25rem; --focus: 3px;

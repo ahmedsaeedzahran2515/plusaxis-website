@@ -1,8 +1,9 @@
+import { Demo } from "@/components/Demo";
 import { Icon } from "@/components/Icon";
 import { FaqList, Picture, Posts } from "@/components/Parts";
 import { Reel } from "@/components/Reel";
 import { Cta } from "@/components/Shell";
-import { Build, Flow, Names, Problems, Rail, Say } from "@/components/Stories";
+import { Build, Names, Problems, Rail, Say } from "@/components/Stories";
 import { company } from "@/content/company";
 import { articles } from "@/lib/articles";
 import { definePage } from "@/lib/page";
@@ -35,7 +36,7 @@ const { generateMetadata, Page } = definePage("home", (t, locale) => {
       <Rail locale={locale} title={h.workTitle} lead={hasClientWork ? h.workLead : h.workLeadConcepts} />
       <Problems locale={locale} />
       <Build locale={locale} />
-      <Flow locale={locale} />
+      <section className="section dark try"><div className="wrap"><div className="head"><h2>{t.stories.demo.title}</h2><p className="lead">{t.stories.demo.lead}</p></div><Demo t={t.stories.demo} /><p className="cap">{t.stories.demo.note}</p></div></section>
 
       {company.industries.length > 0 && <section className="section soft"><div className="wrap"><div className="head"><h2>{h.industriesTitle}</h2><p className="lead">{h.industriesLead}</p></div>
         <ul className="plain-3">{company.industries.map((x) => <li key={x.name.en}><h3>{x.name[locale]}</h3><p className="muted">{x.text[locale]}</p></li>)}</ul></div></section>}
