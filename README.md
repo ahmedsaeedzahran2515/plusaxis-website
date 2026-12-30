@@ -30,7 +30,7 @@ Edit `content/company.ts`. An empty value is left off the site, including from t
 
 ```jsonc
 {
-  "kind": "client",            // "concept" for our own ideas
+  "kind": "client",            // "product" for our own live products, "concept" for designs only
   "allowed": true,             // the client agreed; the build stops without it
   "client": "Client name",     // optional
   "url": "https://...",        // optional
@@ -52,7 +52,7 @@ JSON has no comments, so leave them out. `src` can also be `{ "en": "...", "ar":
 
 4. Run `npm run images`. It makes the small copies for phones and the share image.
 
-Client projects come before concepts. To retire a concept, delete its file. `npm run concepts` redraws the concept screens from `scripts/concepts`.
+Client projects come first, then our products, then concepts. A product needs `url`, and may have `visit` (words for the button), `also` (a second link) and `note` (what a visitor should know first). To retire a concept, delete its file. `npm run concepts` redraws the concept screens from `scripts/concepts`.
 
 Two more pictures are found by name in the same folder, and both are optional: `cover-en.webp` and `cover-ar.webp` (or one `cover.webp`, 1600 × 1000) for the gallery and the top of the page, and `wire-en.webp` and `wire-ar.webp` (same size as the first screen) for the wireframe comparison.
 

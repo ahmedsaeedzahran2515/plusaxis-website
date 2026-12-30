@@ -40,7 +40,7 @@ export interface Content {
   common: {
     skip: string; menu: string; mainNav: string; footerNav: string; home: string; breadcrumb: string;
     quote: string; seeWork: string; contact: string; whatsapp: string; call: string; footerLine: string; note: string;
-    concept: string; conceptNote: string; details: string; allWork: string; allServices: string; allPosts: string;
+    concept: string; conceptNote: string; product: string; productNote: string; details: string; allWork: string; allServices: string; allPosts: string;
     links: Record<StaticKey, string>;
   };
   home: {

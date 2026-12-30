@@ -6,7 +6,7 @@ const two = async (src, out) => { const { width } = await sharp(src).metadata();
 mkdirSync(`${root}public/renders`, { recursive: true });
 for (const f of readdirSync(from).filter((x) => x.endsWith(".png"))) {
   const name = f.slice(0, -4), [, slug, l] = /^(.*)-(en|ar)$/.exec(name) ?? [];
-  await two(`${from}/${f}`, slug && existsSync(`${root}public/work/${slug}-concept`) ? `${root}public/work/${slug}-concept/cover-${l}` : `${root}public/renders/${name}`);
+  await two(`${from}/${f}`, slug && existsSync(`${root}public/work/${slug}-concept`) ? `${root}public/work/${slug}-concept/cover-${l}` : existsSync(`${root}public/work/${name}`) ? `${root}public/work/${name}/cover` : `${root}public/renders/${name}`);
 }
 for (const d of readdirSync(from).filter((x) => /^(wide|tall)-(en|ar)$/.test(x))) {
   mkdirSync(`${root}public/hero/${d}`, { recursive: true });

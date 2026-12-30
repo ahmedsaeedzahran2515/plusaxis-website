@@ -19,7 +19,7 @@ export const pick = (p: Project, l: Locale, type: Shot["type"], n = 0) => p.imag
 export const tint = (p: Project) => ({ "--tint": p.tint }) as CSSProperties;
 
 export function ConceptTag({ project, locale }: { project: Project; locale: Locale }) {
-  return project.kind === "concept" ? <span className="concept">{content[locale].common.concept}</span> : null;
+  return project.kind === "client" ? null : <span className="concept">{content[locale].common[project.kind]}</span>;
 }
 /** A project's main picture. Projects without a cover show their first screen on their own colour. */
 export function Cover({ project, locale, sizes, first, plain }: { project: Project; locale: Locale; sizes: string; first?: boolean; plain?: boolean }) {
