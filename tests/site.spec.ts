@@ -17,6 +17,7 @@ for (const { l, p, path } of all) {
     await expect(page.locator("html")).toHaveAttribute("lang", l); await expect(page.locator("html")).toHaveAttribute("dir", content[l].dir);
     await expect(page).toHaveTitle(p.title); await expect(page.locator("h1")).toHaveText(p.h1);
     expect(await page.locator('link[rel="canonical"]').getAttribute("href")).toMatch(new RegExp(`${path}$`));
+    await expect(page.locator('meta[name="google-site-verification"]')).toHaveCount(1);
     for (const other of [...locales, "x-default"]) await expect(page.locator(`link[rel="alternate"][hreflang="${other}"]`)).toHaveCount(1);
     const image = new URL((await page.locator('meta[property="og:image"]').getAttribute("content")) ?? "");
     expect((await page.request.get(image.pathname)).status()).toBe(200);

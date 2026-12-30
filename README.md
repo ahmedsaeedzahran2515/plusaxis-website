@@ -96,7 +96,7 @@ If you change an address, add a line to `public/_redirects` with `301`.
 
 After launch:
 1. Open the live site, view the source and check that `robots` says `index, follow`.
-2. Add the domain to Google Search Console, verify it through DNS and submit `/sitemap.xml`.
+2. Add the domain to Google Search Console, press Verify (the tag is already on every page, from `lib/seo.ts`) and submit `/sitemap.xml`.
 3. Import the site from Search Console into Bing Webmaster Tools.
 4. If clients can visit an office, or you visit them, create a Google Business Profile with the same name and phone as the site.
 5. Test one service page and one article in Google's Rich Results Test.
