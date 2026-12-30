@@ -1,0 +1,94 @@
+{
+  "kind": "product",
+  "url": "https://get-adhkari.pages.dev/",
+  "visit": {
+    "en": "Open the app page",
+    "ar": "افتح صفحة التطبيق"
+  },
+  "note": {
+    "en": "This is a trial version for Android. Its religious texts have not been reviewed by a qualified scholar yet.",
+    "ar": "هذه نسخة تجريبية لأندرويد، ولم يراجع نصوصها الدينية مراجع مؤهل بعد."
+  },
+  "order": 3,
+  "tint": "#eadcbc",
+  "services": [
+    "mobile",
+    "design"
+  ],
+  "tech": [
+    "Flutter",
+    "Dart",
+    "SQLite",
+    "Cloudflare"
+  ],
+  "title": {
+    "en": "Adhkari: daily adhkar without internet",
+    "ar": "أذكاري: أذكار يومية دون إنترنت"
+  },
+  "industry": {
+    "en": "Daily life",
+    "ar": "الحياة اليومية"
+  },
+  "summary": {
+    "en": "An Android app for daily adhkar, prayer times and the qibla. It has no ads, no account and no tracking.",
+    "ar": "تطبيق أندرويد للأذكار اليومية ومواقيت الصلاة والقبلة، دون إعلانات أو حساب أو تتبع."
+  },
+  "challenge": {
+    "en": [
+      "Reading adhkar needs a quiet screen. Ads, sign-up forms and crowded menus get in the way.",
+      "People also open the app where there is no signal, and some of them need larger text and buttons."
+    ],
+    "ar": [
+      "تحتاج قراءة الأذكار إلى شاشة هادئة، والإعلانات والتسجيل والقوائم المزدحمة تفسد ذلك.",
+      "كما يُفتح التطبيق أحيانًا في مكان بلا شبكة، ويحتاج بعض الناس إلى خط وأزرار أكبر."
+    ]
+  },
+  "solution": {
+    "en": [
+      "The app opens on the adhkar for the current time, with one button to start. The place is saved with every count.",
+      "Adhkar, prayer times and the qibla are worked out on the phone. Only the library uses the internet, to fetch its content.",
+      "A senior mode makes the text and buttons larger, and a memorization mode hides words step by step."
+    ],
+    "ar": [
+      "يفتح التطبيق على أذكار الوقت الحالي وزر واحد للبدء، ويُحفظ الموضع مع كل عدّة.",
+      "تعمل الأذكار والمواقيت والقبلة على الهاتف نفسه. المكتبة وحدها تستخدم الإنترنت لجلب محتواها.",
+      "يكبّر وضع كبار السن الخط والأزرار، ويخفي وضع الحفظ الكلمات خطوة بخطوة."
+    ]
+  },
+  "features": {
+    "en": [
+      "Morning, evening and sleep adhkar with sources",
+      "Prayer times and qibla without internet",
+      "Tasbih counter and reading calendar",
+      "Memorization with reviews",
+      "Large text mode for older people",
+      "Light and dark themes"
+    ],
+    "ar": [
+      "أذكار الصباح والمساء والنوم بمصادرها",
+      "المواقيت والقبلة دون إنترنت",
+      "سبحة وتقويم للقراءة",
+      "حفظ مع مراجعة",
+      "وضع بخط كبير لكبار السن",
+      "مظهر فاتح وداكن"
+    ]
+  },
+  "images": [
+    {
+      "src": "/work/adhkari/mobile-1.webp",
+      "type": "phone",
+      "alt": {
+        "en": "Home screen with the morning adhkar and the next prayer",
+        "ar": "الشاشة الرئيسية وفيها أذكار الصباح والصلاة القادمة"
+      }
+    },
+    {
+      "src": "/work/adhkari/mobile-2.webp",
+      "type": "phone",
+      "alt": {
+        "en": "Prayer times for Cairo",
+        "ar": "مواقيت الصلاة في القاهرة"
+      }
+    }
+  ]
+}

@@ -24,7 +24,7 @@ export function servicePage(l: Locale, key: ServiceKey): PageInfo {
   return { kind: "service", key, id: `service-${key}`, path: `/services/${serviceSlugs[key]}`, name: s.name, h1: s.h1, ...s.meta };
 }
 export function projectPage(l: Locale, project: Project): PageInfo {
-  const title = project.title[l], tail = project.kind === "concept" ? { en: "concept", ar: "نموذج تصوري" }[l] : { en: "case study", ar: "دراسة حالة" }[l];
+  const title = project.title[l], tail = project.kind === "product" ? { en: "product", ar: "منتج" }[l] : project.kind === "concept" ? { en: "concept", ar: "نموذج تصوري" }[l] : { en: "case study", ar: "دراسة حالة" }[l];
   return { kind: "project", project, id: `work-${project.slug}`, path: `/work/${project.slug}`, name: title, h1: title, title: `${title}: ${tail} | PlusAxis`, description: project.summary[l] };
 }
 export function articlePage(_: Locale, article: Article): PageInfo {

@@ -29,6 +29,7 @@ for (const { l, p, path } of all) {
     expect(bad).toEqual([]);
   });
 }
+const live = new Set(projects.flatMap((p) => [p.url, p.also?.url]).filter(Boolean));
 test("every internal link and anchor leads somewhere", async ({ page, request }) => {
   test.setTimeout(90_000);
   const seen = new Map<string, number>();
@@ -37,6 +38,7 @@ test("every internal link and anchor leads somewhere", async ({ page, request })
     for (const raw of await page.locator("a[href]").evaluateAll((a) => a.map((x) => (x as HTMLAnchorElement).getAttribute("href") ?? ""))) {
       const url = new URL(raw, page.url()); if (!url.protocol.startsWith("http")) continue;
       if (url.protocol === "https:" && path.includes("/blog/")) continue; // sources quoted in articles
+      if (live.has(url.href)) continue; // our own products, on their own addresses
       expect(url.host, raw).toBe("localhost:8788");
       if (!seen.has(url.pathname)) seen.set(url.pathname, (await request.get(url.pathname)).status());
       expect(seen.get(url.pathname), raw).toBe(200);
@@ -64,6 +66,13 @@ test("missing pages answer 404 in the right language", async ({ page }) => {
 test("old addresses move permanently", async ({ request }) => {
   for (const l of locales) for (const [from, to] of [["demonstrations", "work"], ["start", "contact"], ["how-we-work", "about#process"]]) {
     const r = await request.get(`/${l}/${from}`, { maxRedirects: 0 }); expect(r.status()).toBe(301); expect(r.headers().location).toBe(`/${l}/${to}`);
+  }
+});
+test("our products say so, link to the live site, and come before the concepts", async ({ page }) => {
+  const products = projects.filter((p) => p.kind === "product"); expect(projects.slice(0, products.length)).toEqual(products);
+  for (const l of locales) for (const p of products) {
+    await page.goto(`/${l}/work/${p.slug}`); await expect(page.getByText(content[l].common.product, { exact: true }).first()).toBeVisible(); await expect(page.getByText(content[l].common.productNote)).toBeVisible();
+    await expect(page.locator(".p-intro a.btn").first()).toHaveAttribute("href", p.url!); if (p.note) await expect(page.getByText(p.note[l])).toBeVisible();
   }
 });
 test("concepts are labelled wherever they appear, and only confirmed services are published", async ({ page, request }) => {

@@ -111,12 +111,13 @@ def laptop(shot, root, angle=108, body="#2b2e33"):
     return hinge
 
 
-def phone(shot, root, body="#26282c"):
-    slab(.84, 1.76, .085, .135, mat(body, .3, .95), parent=root, bevel=.02)
-    slab(.815, 1.735, .003, .124, mat("#030304", .15, 0, 1), (0, 0, .0835), root)
-    face(.775, 1.677, .105, picture(shot), (0, 0, .0872), root)
-    slab(.2, .055, .0015, .027, mat("#020202", .2), (0, .775, .0875), root)
-    for y, h in ((.36, .2), (.1, .13), (-.1, .13)): slab(.018, h, .03, .008, mat(body, .3, .95), (.424 if h == .2 else -.424, y, .028), root)
+def phone(shot, root, body="#26282c", h=1.677):
+    """`h` is the height of the screen, for apps whose pictures are not the usual shape."""
+    slab(.84, h + .083, .085, .135, mat(body, .3, .95), parent=root, bevel=.02)
+    slab(.815, h + .058, .003, .124, mat("#030304", .15, 0, 1), (0, 0, .0835), root)
+    face(.775, h, .105, picture(shot), (0, 0, .0872), root)
+    slab(.2, .055, .0015, .027, mat("#020202", .2), (0, h / 2 - .0635, .0875), root)
+    for y, k in ((.36, .2), (.1, .13), (-.1, .13)): slab(.018, k, .03, .008, mat(body, .3, .95), (.424 if k == .2 else -.424, y, .028), root)
 
 
 def area(at, look, size, power, color="#ffffff"):

@@ -21,10 +21,10 @@ const { generateMetadata, Page } = defineSlugPage((l, slug) => projectPage(l, fi
   const phones = p.images[locale].filter((s) => s.type === "phone" && s !== hero), screens = p.images[locale].filter((s) => s.type === "screen" && s !== hero);
   return (
     <>
-      <section className="intro"><div className="wrap p-intro"><div><Crumbs locale={locale} page={page} /><ConceptTag project={p} locale={locale} /><h1>{page.h1}</h1><p className="lead">{p.summary[locale]}</p>{p.url && <a className="btn" href={p.url}>{c.visit}</a>}</div>
+      <section className="intro"><div className="wrap p-intro"><div><Crumbs locale={locale} page={page} /><ConceptTag project={p} locale={locale} /><h1>{page.h1}</h1><p className="lead">{p.summary[locale]}</p>{p.url && <a className="btn" href={p.url}>{p.visit?.[locale] ?? c.visit}</a>}{p.also && <a className="btn ghost" href={p.also.url}>{p.also.label[locale]}</a>}</div>
         <dl className="facts">{p.client && <div><dt>{c.client}</dt><dd>{p.client}</dd></div>}<div><dt>{c.industry}</dt><dd>{p.industry[locale]}</dd></div>
           <div><dt>{c.services}</dt><dd>{p.services.map((s) => <a key={s} href={serviceHref(locale, s)}>{t.services[s].name}</a>)}</dd></div><div><dt>{c.tech}</dt><dd className="p-tech">{p.tech.map((x) => <bdi key={x}>{x}</bdi>)}</dd></div></dl></div></section>
-      <div className="wrap"><div className="p-hero" data-p="view"><Cover project={p} locale={locale} sizes="(max-width: 1280px) 96vw, 1280px" first /></div>{p.kind === "concept" && <p className="p-note">{t.common.conceptNote}</p>}</div>
+      <div className="wrap"><div className="p-hero" data-p="view"><Cover project={p} locale={locale} sizes="(max-width: 1280px) 96vw, 1280px" first /></div>{p.kind !== "client" && <p className="p-note">{p.note?.[locale]} {p.kind === "concept" ? t.common.conceptNote : t.common.productNote}</p>}</div>
       <section className="section"><div className="wrap p-story"><div><h2>{c.challenge}</h2>{p.challenge[locale].map((x) => <p key={x}>{x}</p>)}</div><div><h2>{c.solution}</h2>{p.solution[locale].map((x) => <p key={x}>{x}</p>)}</div></div></section>
       {hasTrial(p) && <section className="section dark try"><div className="wrap"><div className="head"><h2>{x.title}</h2><p className="lead">{{ store: t.stories.demo.lead, clinic: x.booking.lead, restaurant: x.kitchen.lead, property: x.search.lead, finance: x.money.lead }[trialOf(p)]}</p></div>
         <Trial kind={trialOf(p)} t={x} store={t.stories.demo} /><p className="cap">{x.note}</p></div></section>}

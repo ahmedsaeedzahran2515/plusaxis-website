@@ -54,6 +54,22 @@ def cover(lang, out, slug, size=(1600, 1000), samples=36):
     save(f"{out}/{slug}-{lang}.png")
 
 
+PRODUCT = {"beltamam": "#0f4a57", "mawaeed": "#c79a80", "adhkari": "#e5c98f"}
+
+
+def product(out, slug, size=(1600, 1000), samples=36):
+    """Covers of our own live products. Their screens are Arabic, so both languages share one picture."""
+    start(*size, samples, PRODUCT[slug], .55); room(PRODUCT[slug], .85); shot = lambda n: f"{WORK}/{slug}/{n}.webp"
+    if slug == "beltamam":
+        laptop(shot("main"), empty((.45, .45, 0), (0, 0, -14))); phone(shot("mobile-2"), empty((-1.5, -.65, .93), (84, 0, 18))); phone(shot("mobile-1"), empty((1.95, -.85, .93), (84, 0, -16))); camera((0, -7.8, 2.4), (.2, 0, .9), 53)
+    if slug == "mawaeed":
+        laptop(shot("main"), empty((-.55, .5, 0), (0, 0, 15))); phone(shot("mobile-1"), empty((.98, -.75, .93), (84, 0, -6))); phone(shot("mobile-2"), empty((2.0, -.35, .93), (84, 0, -20))); camera((0, -7.8, 2.4), (.15, 0, .9), 53)
+    if slug == "adhkari":
+        for n, x, y, z, a in (("mobile-1", 0, -.5, .93, 0), ("mobile-3", -1.15, .25, .9, 18), ("mobile-2", 1.15, .25, .9, -18)): phone(shot(n), empty((x, y, z), (84, 0, a)), "#8f8a80" if n != "mobile-3" else "#26282c", 1.378)
+        camera((0, -7.4, 1.7), (0, 0, .9), 66)
+    save(f"{out}/{slug}.png")
+
+
 def service(lang, out, name, size=(1600, 1200), samples=36):
     d = 1 if lang == "en" else -1; start(*size, samples, "#e9ebee", .6)
     if name == "web":
@@ -143,6 +159,7 @@ if __name__ == "__main__":
     if what == "wide": open_wide(lang, out, 95, pick(95))
     elif what == "tall": open_tall(lang, out, 71, pick(71))
     elif what in TINT: cover(lang, out, what)
+    elif what in PRODUCT: product(out, what)
     elif what in ("web", "mobile", "integration", "design"): service(lang, out, what)
     elif what == "test":
         for f, a in ((open_wide, {"size": (800, 450)}), (open_tall, {"size": (450, 550)})): f(lang, f"{out}/{f.__name__}", 5, [0, 2, 4], samples=16, **a)

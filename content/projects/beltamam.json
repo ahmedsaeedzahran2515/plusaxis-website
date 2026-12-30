@@ -1,0 +1,115 @@
+{
+  "kind": "product",
+  "url": "https://beltamam.pages.dev/",
+  "visit": {
+    "en": "Try Beltamam",
+    "ar": "جرّب بالتمام"
+  },
+  "order": 1,
+  "tint": "#c4d5d9",
+  "services": [
+    "web",
+    "design"
+  ],
+  "tech": [
+    "TypeScript",
+    "React",
+    "Hono",
+    "Cloudflare Workers",
+    "D1"
+  ],
+  "title": {
+    "en": "Beltamam: instalments and debts for shops",
+    "ar": "بالتمام: أقساط وديون المحلات"
+  },
+  "industry": {
+    "en": "Retail",
+    "ar": "تجارة التجزئة"
+  },
+  "summary": {
+    "en": "A web app that tells a shop owner who pays today, who is late and how much is left, in place of a paper notebook.",
+    "ar": "تطبيق ويب يخبر صاحب المحل من يدفع اليوم ومن تأخر وكم المتبقي، بدلًا من الدفتر الورقي."
+  },
+  "challenge": {
+    "en": [
+      "Shops that sell on instalments keep the dates in a notebook. A date gets missed, the balance is worked out by hand, and nobody is sure how much cash the collector is holding.",
+      "The shop floor also has weak internet, so a system that stops when the connection drops is no use at the counter."
+    ],
+    "ar": [
+      "تسجل المحلات التي تبيع بالتقسيط مواعيدها في دفتر. يُنسى موعد، ويُحسب المتبقي يدويًا، ولا يعرف أحد بدقة كم مع المحصّل من النقد.",
+      "كما أن الإنترنت داخل المحل ضعيف أحيانًا، ولا يفيد نظام يتوقف عند انقطاعه."
+    ]
+  },
+  "solution": {
+    "en": [
+      "The first screen answers one question: who pays today? A sale is recorded once, and the app works out the dates, the late days and the balance.",
+      "Work continues without internet and is sent when it returns. A payment is never edited or deleted: a mistake is cancelled in the open, under the name of the person who cancelled it.",
+      "The app comes in three complete designs on the same account and the same data."
+    ],
+    "ar": [
+      "تجيب الشاشة الأولى عن سؤال واحد: من يدفع اليوم؟ تُسجَّل البيعة مرة واحدة، ويحسب التطبيق المواعيد وأيام التأخير والمتبقي.",
+      "يستمر العمل دون إنترنت، وتُرسل الحركات عند عودته. ولا تُعدَّل أي دفعة ولا تُحذف: يُلغى الخطأ بشكل ظاهر وباسم من ألغاه.",
+      "للتطبيق ثلاثة تصميمات كاملة على الحساب نفسه والبيانات نفسها."
+    ]
+  },
+  "features": {
+    "en": [
+      "A daily list of who pays and who is late",
+      "Works without internet",
+      "A private page for each customer",
+      "Ready WhatsApp reminders and receipts",
+      "Owner, staff and collector roles",
+      "Printed contract, statement and receipt"
+    ],
+    "ar": [
+      "قائمة يومية بمن يدفع ومن تأخر",
+      "يعمل دون إنترنت",
+      "صفحة خاصة لكل عميل",
+      "تذكيرات وإيصالات واتساب جاهزة",
+      "أدوار للمالك والموظف والمحصّل",
+      "عقد وكشف حساب وإيصال للطباعة"
+    ]
+  },
+  "images": [
+    {
+      "src": "/work/beltamam/main.webp",
+      "type": "screen",
+      "alt": {
+        "en": "The day’s payments in the light design, with a picture of each item sold",
+        "ar": "مدفوعات اليوم في التصميم الفاتح، مع صورة لكل بضاعة"
+      }
+    },
+    {
+      "src": "/work/beltamam/admin.webp",
+      "type": "screen",
+      "alt": {
+        "en": "The same day in the dark design, with a metal card for each contract",
+        "ar": "اليوم نفسه في التصميم الداكن، وبطاقة معدنية لكل عقد"
+      }
+    },
+    {
+      "src": "/work/beltamam/reports.webp",
+      "type": "screen",
+      "alt": {
+        "en": "Reports: money owed to the shop, this month’s income and late payments",
+        "ar": "التقارير: المستحق للمحل ودخل الشهر والمتأخرات"
+      }
+    },
+    {
+      "src": "/work/beltamam/mobile-1.webp",
+      "type": "phone",
+      "alt": {
+        "en": "A contract on a phone with the balance and next payment",
+        "ar": "عقد على الهاتف فيه المتبقي والقسط القادم"
+      }
+    },
+    {
+      "src": "/work/beltamam/mobile-2.webp",
+      "type": "phone",
+      "alt": {
+        "en": "The same contract in the glass design, with a ring that shows progress",
+        "ar": "العقد نفسه في التصميم الزجاجي، وحلقة توضح ما دُفع"
+      }
+    }
+  ]
+}

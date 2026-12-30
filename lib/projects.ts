@@ -9,10 +9,13 @@ type List = Record<Locale, string[]>;
 interface Picture { src: string | Text; type: "screen" | "phone"; alt: Text }
 /** One file in content/projects. The file name is the page address. See "Add a project" in the README. */
 interface ProjectFile {
-  kind: "client" | "concept";
+  /** client: made for someone. product: our own, live at `url`. concept: a design only. */
+  kind: "client" | "product" | "concept";
   /** Client projects only: true once the client has agreed to appear. The build stops without it. */
   allowed?: boolean;
   client?: string; url?: string; result?: Text;
+  /** Words for the link to `url`, a second link, and a line the visitor should know before opening it. */
+  visit?: Text; also?: { url: string; label: Text }; note?: Text;
   order: number; tint: string; services: ServiceKey[]; tech: string[];
   title: Text; industry: Text; summary: Text; challenge: List; solution: List; features: List;
   images: Picture[];
@@ -38,12 +41,14 @@ async function extra(slug: string, name: string, l: Locale, alt: string): Promis
   const src = [`/work/${slug}/${name}-${l}.webp`, `/work/${slug}/${name}.webp`].find((f) => existsSync(join(pub, f)));
   return src ? shot(slug, { src, type: "screen", alt: { en: alt, ar: alt } }, l) : null;
 }
+const order: ProjectFile["kind"][] = ["client", "product", "concept"];
 async function load(slug: string): Promise<Project> {
   const p = JSON.parse(readFileSync(join(folder, `${slug}.json`), "utf8")) as ProjectFile;
   const stop = (why: string): never => { throw new Error(`content/projects/${slug}.json: ${why}`); };
-  if (p.kind !== "client" && p.kind !== "concept") stop('"kind" must be "client" or "concept"');
+  if (!order.includes(p.kind)) stop('"kind" must be "client", "product" or "concept"');
+  if (p.kind === "product" && !p.url) stop('a product needs the "url" where it is live');
   if (p.kind === "client" && p.allowed !== true) stop('a client project needs "allowed": true, after the client agrees');
-  if (p.kind === "concept" && (p.client || p.result)) stop("a concept cannot have a client or a result");
+  if (p.kind !== "client" && (p.client || p.result)) stop("only a client project can have a client or a result");
   for (const k of ["title", "industry", "summary", "challenge", "solution", "features"] as const) for (const l of langs) if (!p[k]?.[l]?.length) stop(`"${k}" is missing in ${l}`);
   if (!p.images?.length) stop('add at least one picture in "images"');
   p.services.forEach((s) => { if (!allServices.includes(s)) stop(`unknown service "${s}"`); });
@@ -52,9 +57,9 @@ async function load(slug: string): Promise<Project> {
   const [cover, wire] = await Promise.all([both("cover"), both("wire")]);
   return { ...p, slug, cover, wire, services: p.services.filter((s) => company.services.includes(s)), images: { en: en!, ar: ar! } };
 }
-/** Client work first, then the order each file asks for. */
+/** Client work first, then our products, then the order each file asks for. */
 export const projects: Project[] = (await Promise.all(readdirSync(folder).filter((f) => f.endsWith(".json")).map((f) => load(f.slice(0, -5)))))
-  .sort((a, b) => Number(a.kind === "concept") - Number(b.kind === "concept") || a.order - b.order);
+  .sort((a, b) => order.indexOf(a.kind) - order.indexOf(b.kind) || a.order - b.order);
 export const hasClientWork = projects.some((p) => p.kind === "client");
 /** Projects whose page has an interactive example. */
 export const trialKinds = ["store", "clinic", "restaurant", "property", "finance"] as const;

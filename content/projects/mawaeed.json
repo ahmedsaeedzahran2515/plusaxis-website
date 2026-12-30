@@ -1,0 +1,122 @@
+{
+  "kind": "product",
+  "url": "https://mawaeed-glass.pages.dev/beit-nour",
+  "visit": {
+    "en": "Try a booking page",
+    "ar": "جرّب صفحة حجز"
+  },
+  "also": {
+    "url": "https://mawaeed-soft.pages.dev/beit-nour",
+    "label": {
+      "en": "See the second design",
+      "ar": "شاهد التصميم الثاني"
+    }
+  },
+  "order": 2,
+  "tint": "#dccdc2",
+  "services": [
+    "web",
+    "design"
+  ],
+  "tech": [
+    "TypeScript",
+    "React",
+    "Hono",
+    "Cloudflare Workers",
+    "SQLite"
+  ],
+  "title": {
+    "en": "Mawaeed: online booking for salons",
+    "ar": "المواعيد: حجز إلكتروني للصالونات"
+  },
+  "industry": {
+    "en": "Beauty and salons",
+    "ar": "التجميل والصالونات"
+  },
+  "summary": {
+    "en": "A booking link in the salon’s name. The customer picks a service, a person and a time, and reception sees it at once.",
+    "ar": "رابط حجز باسم الصالون. تختار العميلة الخدمة والموظفة والموعد، ويظهر الحجز لدى الاستقبال فورًا."
+  },
+  "challenge": {
+    "en": [
+      "Bookings arrive by phone and in chat messages while the team is busy with customers. Two people end up with the same time, or a customer does not come and the hour is lost.",
+      "Asking the customer to install an app or remember a password only adds another reason to give up."
+    ],
+    "ar": [
+      "تصل الحجوزات بالهاتف والرسائل بينما ينشغل الفريق بالعميلات. فيُحجز الموعد نفسه لاثنتين، أو لا تحضر العميلة وتضيع الساعة.",
+      "ومطالبة العميلة بتنزيل تطبيق أو تذكر كلمة مرور سبب إضافي لترك الحجز."
+    ]
+  },
+  "solution": {
+    "en": [
+      "The customer books from a link, with no app and no password. She sees only the times that are really free.",
+      "The database itself refuses two bookings for the same person or chair at the same time. A booking can ask for a deposit, which goes straight to the salon’s own account.",
+      "Reception has a calendar for the whole team, and the owner sees the day’s bookings, how busy the team is and the time lost to missed visits. It comes in two complete designs."
+    ],
+    "ar": [
+      "تحجز العميلة من رابط، دون تطبيق أو كلمة مرور، ولا ترى إلا المواعيد المتاحة فعلًا.",
+      "ترفض قاعدة البيانات نفسها حجزين للموظفة أو الكرسي في الوقت ذاته. ويمكن طلب عربون يصل مباشرة إلى حساب الصالون.",
+      "للاستقبال جدول يضم الفريق كله، وترى صاحبة المكان حجوزات اليوم ونسبة انشغال الفريق والوقت الضائع بسبب الغياب. وللنظام تصميمان كاملان."
+    ]
+  },
+  "features": {
+    "en": [
+      "Booking link and QR code for each salon",
+      "No double booking for a person or a chair",
+      "Deposits paid straight to the salon",
+      "Ready WhatsApp messages",
+      "Team calendar and days off",
+      "Daily view and monthly report"
+    ],
+    "ar": [
+      "رابط حجز ورمز QR لكل صالون",
+      "لا حجزين للموظفة أو الكرسي معًا",
+      "عربون يصل مباشرة إلى الصالون",
+      "رسائل واتساب جاهزة للإرسال",
+      "جدول الفريق والإجازات",
+      "نظرة يومية وتقرير شهري"
+    ]
+  },
+  "images": [
+    {
+      "src": "/work/mawaeed/main.webp",
+      "type": "screen",
+      "alt": {
+        "en": "Reception calendar with a column for each team member",
+        "ar": "جدول الاستقبال وفيه عمود لكل موظفة"
+      }
+    },
+    {
+      "src": "/work/mawaeed/admin.webp",
+      "type": "screen",
+      "alt": {
+        "en": "The owner’s view in the soft design: how busy the salon is and time lost",
+        "ar": "نظرة صاحبة المكان في التصميم الناعم: نسبة الانشغال والوقت الضائع"
+      }
+    },
+    {
+      "src": "/work/mawaeed/booking.webp",
+      "type": "screen",
+      "alt": {
+        "en": "Booking page with services and a clock for choosing the time",
+        "ar": "صفحة الحجز وفيها الخدمات وساعة لاختيار الموعد"
+      }
+    },
+    {
+      "src": "/work/mawaeed/mobile-1.webp",
+      "type": "phone",
+      "alt": {
+        "en": "Choosing a service on a phone",
+        "ar": "اختيار الخدمة من الهاتف"
+      }
+    },
+    {
+      "src": "/work/mawaeed/mobile-2.webp",
+      "type": "phone",
+      "alt": {
+        "en": "Choosing the time on a clock face",
+        "ar": "اختيار الموعد من وجه ساعة"
+      }
+    }
+  ]
+}
