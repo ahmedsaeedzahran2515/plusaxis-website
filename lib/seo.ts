@@ -7,6 +7,9 @@ import { projects } from "./projects";
 import { articles } from "./articles";
 import { absolute, isIndexable, postHref, serviceHref, serviceKeys, siteUrl, workHref } from "./site";
 
+/** Proves to Google Search Console that this site is ours. Public by design; removing it cancels the verification. */
+export const verification = { google: "xXuLXfRvHjZaYyEV-ZusWiVFXDrZVNIRee9N0ixPs_4" };
+
 const ogLocale: Record<Locale, string> = { en: "en_US", ar: "ar_AR" };
 
 export function languageAlternates(path: string): Record<string, string> {
@@ -20,7 +23,7 @@ export function pageMetadata(locale: Locale, page: PageInfo): Metadata {
   const image = { url: absolute(`/og/${locale}/${page.id}.png`), width: 1200, height: 630, alt: page.h1 };
   const shared = { siteName: company.name, title, description, url, images: [image], locale: ogLocale[locale], alternateLocale: locales.filter((l) => l !== locale).map((l) => ogLocale[l]) };
   return {
-    metadataBase: new URL(siteUrl), title, description, applicationName: company.name,
+    metadataBase: new URL(siteUrl), title, description, applicationName: company.name, verification,
     alternates: { canonical: url, languages: languageAlternates(page.path), ...(page.kind === "article" || page.id === "blog" ? { types: { "application/rss+xml": [{ url: absolute(`/${locale}/feed.xml`), title: content[locale].blogPage.feed }] } } : {}) },
     robots: isIndexable
       ? { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 } }

@@ -38,7 +38,8 @@ test("touch targets are at least 44px on a phone", async ({ page }) => {
 });
 test("problem tabs work with the keyboard and show one solution", async ({ page }) => {
   await page.goto("/en"); const tabs = page.getByRole("tab"); await tabs.first().focus(); await page.keyboard.press("ArrowDown"); await expect(tabs.nth(1)).toBeFocused(); await expect(tabs.nth(1)).toHaveAttribute("aria-selected", "true");
-  await expect(page.getByRole("tabpanel").filter({ visible: true })).toHaveCount(1); await expect(page.getByRole("tabpanel").filter({ visible: true })).toContainText(content.en.stories.problems.tabs[1]!.title);
+  const next = page.getByRole("tabpanel").filter({ hasText: content.en.stories.problems.tabs[1]!.title });
+  await expect(next).toBeVisible(); await expect(page.getByRole("tabpanel").filter({ visible: true })).toHaveCount(1); await expect(next).toBeVisible();
 });
 test("comparison divider moves with the keyboard", async ({ page }) => {
   await page.goto("/ar/work/store-concept"); const range = page.getByRole("slider"); await range.focus(); await page.keyboard.press("End"); await expect(range).toHaveValue("100");
